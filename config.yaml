@@ -1,0 +1,21 @@
+# Parámetros generales del proyecto.
+# Cambiar acá, no dentro de los scripts.
+
+area_estudio:
+  nombre: Delta e islas del Paraná
+  # Rectángulo aproximado: oeste, sur, este, norte (grados decimales)
+  bbox: [-61.0, -34.5, -58.2, -31.9]
+
+periodo:
+  inicio: "2012-01-20"   # comienzo de los datos VIIRS 375 m
+  fin: null              # null = hasta hoy
+
+grilla:
+  resolucion_km: 1        # tentativa, a definir con el director
+  paso_temporal: semanal
+
+firms:
+  fuente_historica: VIIRS_SNPP_SP   # procesamiento estándar (consolidado)
+  fuente_reciente: VIIRS_SNPP_NRT   # casi tiempo real (últimos meses)
+  dias_por_pedido: 5                # la API acepta de 1 a 5 días por consulta
+  descartar_baja_confianza: true

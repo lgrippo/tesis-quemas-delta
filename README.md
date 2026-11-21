@@ -1,0 +1,57 @@
+# Riesgo de quemas en el Delta del Paraná
+
+Tesis de la Maestría en Explotación de Datos y Gestión del Conocimiento (Universidad Austral).
+**Autora:** Luisina M. Grippo
+
+Modelo predictivo del riesgo de ocurrencia de quemas en el Delta del Paraná a partir de
+datos satelitales (NASA FIRMS, Sentinel-2), climáticos, hidrológicos (altura del río Paraná)
+e indicadores de actividad humana (cobertura del suelo, ganadería, accesibilidad).
+
+## Estructura
+
+```
+data/raw/         datos tal como se descargan (no se editan nunca)
+data/interim/     datos limpios e intermedios
+data/processed/   tabla final celda × semana para modelar
+notebooks/        exploración (lo que funciona se pasa a src/)
+src/ingesta/      un script de descarga por fuente
+src/procesamiento/ grilla, cruce de fuentes, variables
+src/modelos/      entrenamiento, validación, interpretabilidad
+src/app/          prototipo del mapa de riesgo
+reports/figures/  gráficos para la tesis
+docs/             plan de tesis, notas de reuniones
+config.yaml       parámetros del proyecto (área, fechas, grilla)
+```
+
+## Puesta en marcha
+
+```bash
+# 1. Crear y activar el entorno virtual
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS / Linux:
+source .venv/bin/activate
+
+# 2. Instalar dependencias
+pip install -r requirements.txt
+
+# 3. Configurar la clave de FIRMS
+#    Copiar .env.example como .env y pegar la MAP_KEY
+```
+
+## Descarga de datos
+
+| Fuente | Script | Estado |
+|---|---|---|
+| Focos de calor VIIRS (NASA FIRMS) | `python src/ingesta/firms.py` | Listo |
+| Altura del río Paraná (INA / Santa Fe / Prefectura) | `src/ingesta/rio.py` | Pendiente |
+| Clima (ERA5 / SMN) | `src/ingesta/clima.py` | Pendiente |
+| Cobertura del suelo (MapBiomas Argentina) | `src/ingesta/mapbiomas.py` | Pendiente |
+| Existencias y movimientos bovinos (SENASA) | `src/ingesta/senasa.py` | Pendiente |
+
+## Reglas del proyecto
+
+1. `data/raw/` no se edita a mano: si algo falla, se regenera desde los scripts.
+2. Los notebooks son para explorar; el código definitivo vive en `src/`.
+3. Las claves van en `.env`, que no se sube a GitHub.

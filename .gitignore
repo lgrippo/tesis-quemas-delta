@@ -1,0 +1,22 @@
+# Claves y configuración local
+.env
+
+# Entorno virtual
+.venv/
+venv/
+
+# Datos (pesados y regenerables desde los scripts)
+data/raw/**
+data/interim/**
+data/processed/**
+!data/**/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
