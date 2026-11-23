@@ -1,0 +1,111 @@
+# Bitácora de trabajo
+
+Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hizo, resultados, decisiones (con enlace a [decisiones.md](decisiones.md)) y pendientes.
+
+---
+
+## 2026-11-23 · Documentación del proyecto
+
+**Qué se hizo**
+- Se creó la carpeta `docs/` con bitácora, diccionario de datos, registro de decisiones y guía del código.
+- Se descargaron los focos de NOAA-20 (130.507 en el rectángulo de descarga).
+- Se corrió el notebook `01_eda_focos` completo con los dos satélites.
+
+**Resultados (S-NPP + NOAA-20)**
+
+| Paso | Focos |
+|---|---|
+| Descargados (ambos satélites) | 289.118 |
+| Descartados por baja confianza | 9.949 (todos de NOAA-20; S-NPP ya venía filtrado) |
+| Descartados por fuente fija / costa afuera | 66.313 |
+| Quedan | 212.856 |
+| **Dentro del área de estudio** | **170.196** (80,0 %) |
+
+| Año | S-NPP | NOAA-20 | Total |
+|---|---|---|---|
+| 2012–2017 | 328 a 3.100 por año | — | — |
+| 2018 | 3.800 | 2.916 | 6.716 |
+| 2019 | 960 | 995 | 1.955 |
+| 2020 | 32.606 | 30.207 | 62.813 |
+| 2021 | 11.943 | 11.064 | 23.007 |
+| 2022 | 19.654 | 21.004 | 40.658 |
+| 2023 | 8.720 | 8.734 | 17.454 |
+| 2024 | 982 | 931 | 1.913 |
+| 2025 | 1.589 | 1.685 | 3.274 |
+| 2026 | 2.241 | 2.182 | 4.423 |
+
+**Hallazgos**
+- Los dos satélites registran cantidades muy parecidas año a año y mes a mes: es una validación cruzada de que los datos son consistentes.
+- NOAA-20 tiene datos en el área desde mediados de 2018.
+- En agosto de 2022, donde S-NPP tenía un hueco, NOAA-20 registra más focos (~7.600 vs. ~6.400 en el mes): confirma que suma información donde S-NPP falla.
+
+**Pendientes**
+- [ ] Completar la sección "Observaciones" del notebook con las conclusiones propias.
+
+---
+
+## 2026-11-21 · Recorte al Delta, limpieza y segundo satélite
+
+**Qué se hizo**
+- Se inicializó Git y se subió el proyecto a GitHub (`lgrippo/tesis-quemas-delta`).
+- Se renombró `focos_viirs_delta.csv` → `focos_viirs_snpp.csv` (un archivo por satélite).
+- Se reescribió `src/ingesta/firms.py` para descargar varios satélites (S-NPP y NOAA-20) sin repetir los ya descargados.
+- Se creó el polígono provisorio del área de estudio: `data/raw/limites/area_estudio_provisoria.geojson` → [D-006](decisiones.md#d-006).
+- Se creó el notebook `notebooks/01_eda_focos.ipynb` (limpieza, recorte, gráficos). Se probó con los datos de S-NPP.
+- Se agregó `geopandas` a `requirements.txt` y se ajustó `.gitignore` para versionar el polígono.
+
+**Resultados (solo S-NPP, 2012-01-20 a 2026-11-19)**
+
+| Paso | Focos |
+|---|---|
+| Descargados en el rectángulo de descarga | 158.611 |
+| Descartados por baja confianza | 0 (el archivo ya venía filtrado, ver [datos.md](datos.md)) |
+| Descartados por fuente fija / costa afuera (tipo 2 y 3) | 42.952 |
+| Quedan | 115.659 |
+| **Dentro del área de estudio** | **90.478** (78,2 %) |
+
+| Año | Focos en el Delta | Año | Focos en el Delta |
+|---|---|---|---|
+| 2012 | 3.100 | 2020 | **32.606** |
+| 2013 | 2.914 | 2021 | 11.943 |
+| 2014 | 360 | 2022 | **19.654** |
+| 2015 | 916 | 2023 | 8.720 |
+| 2016 | 328 | 2024 | 982 |
+| 2017 | 365 | 2025 | 1.589 |
+| 2018 | 3.800 | 2026 | 2.241 |
+| 2019 | 960 | | |
+
+**Hallazgos**
+- Los años de bajante del Paraná y sequía (2020–2023) concentran la gran mayoría de los focos. En 2020 hubo unas 100 veces más focos que en 2016.
+- La temporada principal es julio–septiembre, con pico en agosto. En 2023 hubo un pico atípico en enero–marzo, fuera de temporada.
+- Las detecciones tipo 2 ("fuente fija") se concentran en solo 19 celdas de ~1 km, con 2.000–3.000 detecciones por año, constantes con o sin sequía: son fuentes industriales (probablemente plantas de la ribera como San Nicolás, Villa Constitución, Zárate-Campana). Sin filtrarlas, los años tranquilos aparecían inflados (2014: 3.669 → 360) → [D-007](decisiones.md#d-007).
+- Hay huecos sin datos de S-NPP en plena temporada (p. ej. 31/07–09/08/2022) que parecen interrupciones del satélite → motivo para sumar NOAA-20 → [D-005](decisiones.md#d-005).
+
+**Pendientes que surgieron**
+- [ ] Reemplazar el polígono provisorio por una capa oficial (ecorregión o área PIECAS-DP). Consultar con el director.
+- [ ] Revisar dónde caen las 2.547 detecciones tipo 3 ("costa afuera") dentro del Delta.
+- [ ] Verificar los 0 focos del 4 al 19/11/2026 (¿interrupción del satélite o demora en la publicación?).
+
+---
+
+## 2026-11-19 · Primera descarga de focos (S-NPP)
+
+**Qué se hizo**
+- Se armó la estructura del proyecto en `~/Documents/tesis-quemas-delta`.
+- Se descargaron los focos VIIRS S-NPP de 2012 a 2026 con la API de FIRMS.
+- Primer intento falló con error HTTP 400: la API acepta bloques de 1 a 5 días, no 10 → [D-003](decisiones.md#d-003).
+
+**Resultados**
+- 158.611 focos en el rectángulo de descarga (incluye campos y ciudades fuera del Delta).
+- Criterio de factibilidad cumplido: hay datos suficientes para modelar.
+
+---
+
+## 2026-11-17 y 18 · Definición del tema y plan de tesis
+
+**Qué se hizo**
+- Cambio de tema de tesis: de detección de tendencias en productos tecnológicos a predicción del riesgo de quemas en el Delta del Paraná.
+- Redacción del proyecto de tesis (documento externo, ver [README](README.md)).
+- Revisión de antecedentes: no se encontró un modelo predictivo de quemas para el Delta; el sistema nacional de peligro de incendios no tiene componente de predicción de ocurrencia basado en variables humanas (Caride, 2022).
+- Se incorporó el componente humano como factor central del modelo → [D-002](decisiones.md#d-002).
+- Se armó la lista de posibles directores (documento externo).

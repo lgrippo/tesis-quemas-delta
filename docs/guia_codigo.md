@@ -1,0 +1,82 @@
+# Guía del código
+
+Explicación en lenguaje simple de lo que hace cada parte del proyecto, para entenderlo y poder exponerlo. No hace falta memorizar la sintaxis de Python: lo importante es poder explicar **qué hace cada paso y por qué**.
+
+Cada sección termina con **"Cómo explicarlo en la defensa"**: una o dos frases para usar en la presentación.
+
+---
+
+## 1. Conceptos básicos
+
+| Concepto | Qué es | Analogía |
+|---|---|---|
+| **Script** (`.py`) | Archivo con instrucciones que la computadora ejecuta de principio a fin | Una receta que se sigue paso a paso |
+| **Notebook** (`.ipynb`) | Documento que mezcla texto, código y resultados (tablas, gráficos), ejecutado por celdas | Un cuaderno de laboratorio |
+| **Librería** | Código ya escrito por otros que se reutiliza (`pandas`, `geopandas`, `requests`) | Herramientas de una caja: no fabricás el martillo, lo usás |
+| **Entorno virtual** (`.venv`) | Carpeta con las librerías del proyecto, aislada del resto de la computadora | Una caja de herramientas propia de este proyecto |
+| **API** | Servicio web al que un programa le pide datos con una dirección (URL) | Un mostrador donde pedís algo y te lo entregan |
+| **CSV** | Tabla en texto plano: cada línea es una fila, las columnas separadas por comas | Una planilla de Excel guardada como texto |
+| **DataFrame** | Tabla en memoria con la que trabaja `pandas` (filas y columnas con nombre) | La planilla abierta, lista para filtrar y sumar |
+| **GeoDataFrame** | DataFrame que además sabe dónde está cada fila en el mapa | Una planilla donde cada fila es un punto en el mapa |
+| **GeoJSON** | Archivo de texto que describe formas geográficas (puntos, polígonos) | Un dibujo del contorno del Delta en coordenadas |
+| **Git / commit / push** | Git guarda versiones del proyecto; un commit es una "foto" con descripción; push la sube a GitHub | Guardar versiones de un documento con nombre y fecha, y subirlas a la nube |
+
+---
+
+## 2. Organización del proyecto
+
+```
+config.yaml        ← parámetros (área, fechas, satélites). Se cambian acá, no en el código
+src/ingesta/       ← scripts que DESCARGAN datos
+data/raw/          ← datos tal cual llegan (no se tocan)
+notebooks/         ← exploración: limpieza, gráficos, primeras conclusiones
+data/interim/      ← datos limpios intermedios
+reports/figures/   ← gráficos para la tesis
+docs/              ← esta documentación
+```
+
+**Idea central:** el flujo va siempre en una dirección — *descargar → guardar crudo → limpiar → analizar*. Si algo sale mal en un paso, se rehace desde el anterior sin perder nada.
+
+**Cómo explicarlo en la defensa:** "Organicé el proyecto para que sea reproducible: los datos crudos nunca se modifican, los parámetros están separados del código y cada etapa genera archivos que alimentan la siguiente."
+
+---
+
+## 3. `src/ingesta/firms.py` — descarga de focos de calor
+
+**Qué hace:** le pide a la NASA, satélite por satélite, todos los focos detectados dentro del rectángulo del Delta desde 2012 hasta hoy, y los guarda en un CSV por satélite.
+
+**Paso a paso:**
+
+1. **Lee la clave y la configuración.** La clave de FIRMS está en `.env` (privada, no se sube a GitHub). El área, las fechas y los satélites están en `config.yaml`.
+2. **Recorre los satélites** (S-NPP y NOAA-20). Si el archivo de un satélite ya existe, lo saltea: así no se vuelve a descargar lo que ya está.
+3. **Pide los datos de a 5 días.** La API solo acepta consultas de 1 a 5 días, así que el script avanza de 5 en 5 días desde la fecha de inicio hasta hoy: unas 1.100 consultas por satélite.
+4. **Arma la dirección (URL) de cada consulta** con la clave, el producto, el área, los días y la fecha. Ejemplo (con la clave oculta):
+   `.../api/area/csv/XXXX/VIIRS_SNPP_SP/-61.0,-34.5,-58.2,-31.9/5/2020-08-15`
+5. **Maneja errores.** Si la conexión falla, reintenta hasta 3 veces. Si la NASA rechaza el pedido (error 400), se detiene y muestra el motivo, porque reintentar no lo arregla.
+6. **Combina dos productos.** Primero descarga el histórico consolidado (SP), que llega hasta unos meses atrás; después completa los meses más recientes con el producto de tiempo casi real (NRT).
+7. **Elimina duplicados** (misma ubicación, fecha y hora) y guarda el CSV en `data/raw/firms/`.
+
+**Librerías que usa:** `requests` (hace los pedidos web), `pandas` (arma y guarda la tabla), `yaml` (lee la configuración), `dotenv` (lee la clave).
+
+**Cómo explicarlo en la defensa:** "Automaticé la descarga de los focos de calor del sensor VIIRS desde la API de la NASA, para dos satélites, en consultas de cinco días. El proceso es reproducible: cualquiera con una clave gratuita obtiene los mismos datos corriendo un solo comando."
+
+---
+
+## 4. `notebooks/01_eda_focos.ipynb` — exploración de los focos
+
+EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en la que se conocen los datos antes de modelar.
+
+| Sección | Qué hace | Por qué |
+|---|---|---|
+| 1. Carga | Lee los CSV de cada satélite y los une en una sola tabla, con una columna que indica el satélite | Trabajar con todos los focos juntos |
+| 2. Limpieza | Descarta focos de baja confianza y los que la NASA clasifica como fuentes fijas (industrias) o costa afuera | No son quemas de vegetación: inflarían los conteos ([D-007](decisiones.md#d-007)) |
+| 3. Recorte | Convierte cada foco en un punto del mapa y se queda con los que caen dentro del polígono del Delta | El rectángulo de descarga incluye campos y ciudades fuera de las islas |
+| 4. Por año | Cuenta focos por año y satélite | Ver la variación entre años (bajante vs. años normales) |
+| 5. Serie mensual | Gráfico de focos por mes para cada satélite | Detectar huecos de datos y comparar satélites |
+| 6. Estacionalidad | Mapa de calor año × mes | Ver en qué meses se concentran las quemas |
+| 7. Mapa | Densidad de focos sobre el polígono | Ver qué zonas del Delta se queman más |
+| 8. Guardado | Guarda los focos limpios y recortados en `data/interim/focos_delta.csv` | Insumo para la próxima etapa (grilla y variables) |
+
+**La operación clave — el recorte espacial:** cada foco tiene latitud y longitud. `geopandas` los convierte en puntos y, con la función `within` ("dentro de"), pregunta para cada punto si está adentro del polígono. Se conservan solo los que responden "sí".
+
+**Cómo explicarlo en la defensa:** "Limpié los datos eliminando detecciones que no corresponden a quemas de vegetación, como fuentes industriales fijas, y los recorté al área de estudio con una operación espacial. Eso redujo los 158 mil focos iniciales a unos 90 mil focos de vegetación dentro del Delta."

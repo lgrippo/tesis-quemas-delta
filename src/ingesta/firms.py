@@ -2,12 +2,13 @@
 Ingesta de focos de calor VIIRS (NASA FIRMS) para el Delta del Paraná.
 
 Uso (desde la carpeta raíz del proyecto, con el entorno activado):
-    python src/ingesta/firms.py
+    python src/ingesta/firms.py            descarga los satélites que falten
+    python src/ingesta/firms.py --forzar   vuelve a descargar todos
 
 Lee la clave desde .env (FIRMS_MAP_KEY) y los parámetros desde config.yaml.
-Salidas:
-    data/raw/firms/focos_viirs_delta.csv   todos los focos descargados
-    reports/figures/focos_por_mes.png      serie mensual para el análisis exploratorio
+Salidas (una por satélite, datos crudos sin filtrar):
+    data/raw/firms/focos_viirs_snpp.csv
+    data/raw/firms/focos_viirs_noaa20.csv
 """
 
 import os
@@ -24,7 +25,6 @@ from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA_DATOS = RAIZ / "data" / "raw" / "firms"
-SALIDA_FIGURAS = RAIZ / "reports" / "figures"
 URL = "https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{fuente}/{area}/{dias}/{fecha}"
 
 
@@ -53,7 +53,7 @@ def descargar(key: str, fuente: str, area: str, dias: int, desde: date, hasta: d
                 sys.exit(
                     f"La API rechazó el pedido (HTTP {respuesta.status_code}).\n"
                     f"Respuesta del servidor: {respuesta.text.strip()[:300]}\n"
-                    "Copiá este mensaje y compartilo para revisarlo."
+                    "Copiá este mensaje y compartilo para revisarlo (reemplazá tu clave por XXXX)."
                 )
             if respuesta.ok:
                 break
@@ -64,8 +64,6 @@ def descargar(key: str, fuente: str, area: str, dias: int, desde: date, hasta: d
         n = 0
         if respuesta is not None:
             texto = respuesta.text.strip()
-            if texto.lower().startswith("invalid"):
-                sys.exit(f"La API rechazó el pedido: {texto[:200]}\nRevisá la MAP_KEY en .env")
             if texto:
                 df = pd.read_csv(StringIO(texto))
                 n = len(df)
@@ -81,7 +79,33 @@ def descargar(key: str, fuente: str, area: str, dias: int, desde: date, hasta: d
     return pd.concat(partes, ignore_index=True) if partes else pd.DataFrame()
 
 
+def descargar_satelite(key: str, sat: dict, area: str, dias: int, fin: date) -> pd.DataFrame:
+    """Histórico consolidado (SP) + últimos meses casi en tiempo real (NRT)."""
+    inicio = date.fromisoformat(sat["inicio"])
+    print(f"\n=== {sat['nombre'].upper()}: datos históricos ({sat['historica']}) ===")
+    historico = descargar(key, sat["historica"], area, dias, inicio, fin)
+
+    desde_nrt = inicio
+    if not historico.empty:
+        desde_nrt = pd.to_datetime(historico["acq_date"]).max().date() + timedelta(days=1)
+    print(f"\n=== {sat['nombre'].upper()}: datos recientes ({sat['reciente']}) desde {desde_nrt} ===")
+    reciente = descargar(key, sat["reciente"], area, dias, desde_nrt, fin)
+
+    focos = pd.concat([historico, reciente], ignore_index=True)
+    if focos.empty:
+        return focos
+    return focos.drop_duplicates(subset=["latitude", "longitude", "acq_date", "acq_time"])
+
+
+def resumir(focos: pd.DataFrame, nombre: str) -> None:
+    fechas = pd.to_datetime(focos["acq_date"])
+    print(f"\n--- Focos por año ({nombre}) ---")
+    print(fechas.dt.year.value_counts().sort_index().to_string())
+    print(f"Total: {len(focos):,}")
+
+
 def main():
+    forzar = "--forzar" in sys.argv
     load_dotenv(RAIZ / ".env")
     key = os.getenv("FIRMS_MAP_KEY")
     if not key or key == "pega_tu_clave_aca":
@@ -89,50 +113,22 @@ def main():
 
     cfg = cargar_config()
     area = ",".join(str(v) for v in cfg["area_estudio"]["bbox"])
-    p_firms = cfg["firms"]
-    inicio = date.fromisoformat(cfg["periodo"]["inicio"])
+    dias = cfg["firms"]["dias_por_pedido"]
     fin = date.fromisoformat(cfg["periodo"]["fin"]) if cfg["periodo"]["fin"] else date.today()
-
-    print("Descargando datos históricos (procesamiento estándar)...")
-    historico = descargar(key, p_firms["fuente_historica"], area, p_firms["dias_por_pedido"], inicio, fin)
-    if historico.empty:
-        sys.exit("No llegaron datos históricos. Revisá la clave o el área.")
-
-    ultima = pd.to_datetime(historico["acq_date"]).max().date()
-    print(f"\nÚltima fecha consolidada: {ultima}. Completando con datos recientes (NRT)...")
-    reciente = descargar(key, p_firms["fuente_reciente"], area, p_firms["dias_por_pedido"],
-                         ultima + timedelta(days=1), fin)
-
-    focos = pd.concat([historico, reciente], ignore_index=True)
-    focos["acq_date"] = pd.to_datetime(focos["acq_date"])
-    if p_firms.get("descartar_baja_confianza") and "confidence" in focos.columns:
-        focos = focos[focos["confidence"].astype(str).str.lower() != "l"]
-    focos = focos.drop_duplicates(subset=["latitude", "longitude", "acq_date", "acq_time"])
-
     SALIDA_DATOS.mkdir(parents=True, exist_ok=True)
-    archivo = SALIDA_DATOS / "focos_viirs_delta.csv"
-    focos.to_csv(archivo, index=False)
 
-    por_anio = focos.groupby(focos["acq_date"].dt.year).size().rename("focos")
-    por_mes = focos.groupby(focos["acq_date"].dt.month).size().rename("focos")
-    print("\n=== Focos por año ===")
-    print(por_anio.to_string())
-    print("\n=== Focos por mes (todos los años) ===")
-    print(por_mes.to_string())
-    print(f"\nTotal: {len(focos):,} focos guardados en {archivo.relative_to(RAIZ)}")
-
-    import matplotlib.pyplot as plt
-
-    SALIDA_FIGURAS.mkdir(parents=True, exist_ok=True)
-    serie = focos.set_index("acq_date").resample("MS").size()
-    ax = serie.plot(figsize=(11, 4), color="#c0392b")
-    ax.set_title("Focos de calor VIIRS por mes — Delta del Paraná")
-    ax.set_ylabel("Focos por mes")
-    ax.set_xlabel("")
-    plt.tight_layout()
-    figura = SALIDA_FIGURAS / "focos_por_mes.png"
-    plt.savefig(figura, dpi=150)
-    print(f"Gráfico guardado en {figura.relative_to(RAIZ)}")
+    for sat in cfg["firms"]["satelites"]:
+        archivo = SALIDA_DATOS / f"focos_viirs_{sat['nombre']}.csv"
+        if archivo.exists() and not forzar:
+            print(f"{archivo.relative_to(RAIZ)} ya existe: se omite (usá --forzar para rehacerlo).")
+            continue
+        focos = descargar_satelite(key, sat, area, dias, fin)
+        if focos.empty:
+            print(f"[!] No llegaron datos para {sat['nombre']}.")
+            continue
+        focos.to_csv(archivo, index=False)
+        resumir(focos, sat["nombre"])
+        print(f"Guardado en {archivo.relative_to(RAIZ)}")
 
 
 if __name__ == "__main__":

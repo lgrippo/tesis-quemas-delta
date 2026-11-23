@@ -1,0 +1,87 @@
+# Registro de decisiones
+
+Cada decisión tiene: contexto, qué se decidió, por qué, alternativas consideradas y estado.
+Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
+
+| ID | Decisión | Estado |
+|---|---|---|
+| [D-001](#d-001) | Tema: predicción del riesgo de quemas en el Delta del Paraná | Vigente |
+| [D-002](#d-002) | El componente humano se modela con variables indirectas (proxies) | Vigente |
+| [D-003](#d-003) | Descarga de FIRMS en bloques de 5 días | Vigente |
+| [D-004](#d-004) | Fuente principal: VIIRS 375 m (procesamiento estándar + tiempo casi real) | Vigente |
+| [D-005](#d-005) | Sumar el satélite NOAA-20 para cubrir huecos de S-NPP | Vigente |
+| [D-006](#d-006) | Área de estudio: polígono provisorio trazado a mano | Provisoria |
+| [D-007](#d-007) | Descartar detecciones tipo 2 (fuente fija) y tipo 3 (costa afuera) | Vigente (tipo 3 a revisar) |
+| [D-008](#d-008) | Descartar detecciones de baja confianza | Vigente |
+| [D-009](#d-009) | Los datos crudos no se modifican; la limpieza va en el procesamiento | Vigente |
+
+---
+
+## D-001
+**Tema: predicción del riesgo de quemas en el Delta del Paraná** · 2026-11-17 · Vigente
+
+- **Contexto:** el tema anterior (tendencias de productos tecnológicos) no tenía proyección. Se buscaba un tema con datos abiertos y abundantes, que permitiera recorrer un proyecto de ciencia de datos de punta a punta.
+- **Decisión:** modelar la probabilidad de ocurrencia de quemas por zona y semana combinando datos satelitales, climáticos, hidrológicos y de actividad humana.
+- **Por qué:** los trabajos existentes sobre el Delta son descriptivos (cuánto se quemó); no hay un modelo predictivo. Hay más de 10 años de datos satelitales gratuitos.
+- **Alternativas:** precios de supermercados (SEPA), demanda eléctrica, movilidad en bicicleta, votaciones del Congreso.
+
+## D-002
+**El componente humano se modela con variables indirectas** · 2026-11-17 · Vigente
+
+- **Contexto:** la mayoría de las quemas son de origen humano; la decisión de una persona de prender fuego no es observable.
+- **Decisión:** el modelo estima la probabilidad de que aparezcan focos (no la decisión individual), usando proxies de actividad humana: historial de quemas, accesibilidad, uso del suelo, ganadería, estacionalidad.
+- **Por qué:** el comportamiento humano deja patrones en el espacio y el tiempo. Los modelos de referencia de peligro de incendio incluyen variables de actividad humana.
+- **Consecuencia:** la limitación se declara explícitamente en la tesis.
+
+## D-003
+**Descarga de FIRMS en bloques de 5 días** · 2026-11-19 · Vigente
+
+- **Contexto:** la primera descarga, con bloques de 10 días, devolvió error HTTP 400 (pedido rechazado) en todas las consultas.
+- **Decisión:** pedir bloques de 5 días (`dias_por_pedido: 5` en `config.yaml`).
+- **Por qué:** con 5 días la API respondió correctamente.
+- **Consecuencia:** el doble de consultas (~1.100 por satélite); la descarga tarda 20–30 minutos.
+
+## D-004
+**Fuente principal: VIIRS 375 m** · 2026-11-18 · Vigente
+
+- **Decisión:** usar focos del sensor VIIRS (375 m de resolución), combinando el producto de procesamiento estándar (SP, consolidado, llega hasta ~3–4 meses atrás) con el de tiempo casi real (NRT) para los meses recientes.
+- **Por qué:** mejor resolución que MODIS (1 km), datos desde enero de 2012.
+- **Alternativa:** MODIS (disponible desde 2000, pero con menor resolución). Podría sumarse si se quiere extender la serie hacia atrás.
+
+## D-005
+**Sumar NOAA-20** · 2026-11-21 · Vigente
+
+- **Contexto:** la serie de S-NPP tiene huecos sin datos en plena temporada de quemas (p. ej. 31/07–09/08/2022).
+- **Decisión:** descargar también VIIRS de NOAA-20 (mismo sensor, otro satélite, desde 2018).
+- **Por qué:** cubrir los huecos y tener más observaciones por día.
+- **Consecuencia:** un mismo fuego puede aparecer dos veces (los satélites pasan con ~50 minutos de diferencia). No afecta a la variable objetivo, que será "hubo al menos un foco en la celda y semana".
+
+## D-006
+**Área de estudio: polígono provisorio** · 2026-11-21 · Provisoria
+
+- **Contexto:** no se encontró un enlace de descarga directa del polígono oficial de la ecorregión Delta e Islas del Paraná.
+- **Decisión:** trazar a mano un polígono que sigue la planicie de islas desde Diamante hasta el Río de la Plata, ajustado visualmente a la densidad de focos 2012–2026 (`data/raw/limites/area_estudio_provisoria.geojson`).
+- **Por qué:** permite avanzar con la exploración. El notebook lee el polígono desde `config.yaml`, así que reemplazarlo no requiere cambiar código.
+- **A revisar:** reemplazar por la capa oficial (ecorregión de Burkart et al. 1999 o área PIECAS-DP) y validar con el director.
+
+## D-007
+**Descartar detecciones tipo 2 y tipo 3** · 2026-11-21 · Vigente (tipo 3 a revisar)
+
+- **Contexto:** FIRMS clasifica cada detección consolidada: 0 = presunto fuego de vegetación, 1 = volcán, 2 = otra fuente fija, 3 = costa afuera.
+- **Evidencia:** las 35.161 detecciones tipo 2 dentro del Delta se concentran en 19 celdas de ~1 km, con 2.000–3.000 por año, constantes con o sin sequía: son fuentes industriales, no quemas.
+- **Decisión:** conservar solo tipo 0. Los datos recientes (NRT) no traen esta clasificación y se conservan.
+- **A revisar:** las 2.547 detecciones tipo 3 dentro del Delta ("costa afuera" en un río es raro): verificar su ubicación antes de dar por bueno el descarte.
+
+## D-008
+**Descartar detecciones de baja confianza** · 2026-11-19 · Vigente
+
+- **Decisión:** eliminar los focos con `confidence = l` (baja).
+- **Por qué:** suelen ser falsos positivos.
+- **Nota:** en el archivo de S-NPP este filtro se aplicó durante la descarga (versión anterior del script). Desde [D-009](#d-009) se aplica en el notebook.
+
+## D-009
+**Los datos crudos no se modifican** · 2026-11-21 · Vigente
+
+- **Decisión:** `data/raw/` guarda los datos tal como los entrega cada fuente. Toda limpieza se hace después y se guarda en `data/interim/`.
+- **Por qué:** si una limpieza resulta equivocada, se puede rehacer sin volver a descargar. Es una práctica estándar de reproducibilidad.
+- **Excepción conocida:** `focos_viirs_snpp.csv` ya tiene descartados los focos de baja confianza (ver [D-008](#d-008)). Para que quede 100 % crudo, se puede volver a descargar con `python src/ingesta/firms.py --forzar`.

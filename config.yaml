@@ -3,8 +3,13 @@
 
 area_estudio:
   nombre: Delta e islas del Paraná
-  # Rectángulo aproximado: oeste, sur, este, norte (grados decimales)
+  # Rectángulo de descarga: oeste, sur, este, norte (grados decimales).
+  # Es más amplio que el Delta; el recorte fino se hace con el polígono de abajo.
   bbox: [-61.0, -34.5, -58.2, -31.9]
+  # Polígono del área de estudio usado para recortar los datos.
+  # PROVISORIO: trazado a mano siguiendo las islas. Reemplazar por la capa oficial
+  # (ecorregión Delta e Islas del Paraná o área PIECAS-DP) cuando esté disponible.
+  poligono: data/raw/limites/area_estudio_provisoria.geojson
 
 periodo:
   inicio: "2012-01-20"   # comienzo de los datos VIIRS 375 m
@@ -15,7 +20,18 @@ grilla:
   paso_temporal: semanal
 
 firms:
-  fuente_historica: VIIRS_SNPP_SP   # procesamiento estándar (consolidado)
-  fuente_reciente: VIIRS_SNPP_NRT   # casi tiempo real (últimos meses)
-  dias_por_pedido: 5                # la API acepta de 1 a 5 días por consulta
+  dias_por_pedido: 5      # la API acepta de 1 a 5 días por consulta
+  # Satélites con sensor VIIRS. Cada uno se guarda en data/raw/firms/focos_viirs_<nombre>.csv
+  # Si el archivo ya existe, no se vuelve a descargar (usar --forzar para rehacerlo).
+  satelites:
+    - nombre: snpp
+      historica: VIIRS_SNPP_SP      # procesamiento estándar (consolidado)
+      reciente: VIIRS_SNPP_NRT      # casi tiempo real (últimos meses)
+      inicio: "2012-01-20"
+    - nombre: noaa20
+      historica: VIIRS_NOAA20_SP
+      reciente: VIIRS_NOAA20_NRT
+      inicio: "2018-01-01"          # NOAA-20 se lanzó a fines de 2017
+  # El filtro de confianza se aplica en el procesamiento, no en la descarga:
+  # data/raw guarda los datos tal como los entrega la NASA.
   descartar_baja_confianza: true

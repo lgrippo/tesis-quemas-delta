@@ -44,11 +44,21 @@ pip install -r requirements.txt
 
 | Fuente | Script | Estado |
 |---|---|---|
-| Focos de calor VIIRS (NASA FIRMS) | `python src/ingesta/firms.py` | Listo |
+| Focos de calor VIIRS S-NPP y NOAA-20 (NASA FIRMS) | `python src/ingesta/firms.py` | Listo |
 | Altura del río Paraná (INA / Santa Fe / Prefectura) | `src/ingesta/rio.py` | Pendiente |
 | Clima (ERA5 / SMN) | `src/ingesta/clima.py` | Pendiente |
 | Cobertura del suelo (MapBiomas Argentina) | `src/ingesta/mapbiomas.py` | Pendiente |
 | Existencias y movimientos bovinos (SENASA) | `src/ingesta/senasa.py` | Pendiente |
+
+## Exploración
+
+| Notebook | Contenido |
+|---|---|
+| `notebooks/01_eda_focos.ipynb` | Limpieza, recorte al área de estudio y exploración de los focos |
+
+## Documentación
+
+Toda la documentación está en [`docs/`](docs/README.md): bitácora de trabajo, diccionario de datos, registro de decisiones y guía del código.
 
 ## Reglas del proyecto
 

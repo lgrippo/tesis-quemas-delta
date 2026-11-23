@@ -1,0 +1,108 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Delta e islas del Paraná (área de estudio PROVISORIA)",
+        "fuente": "Trazado manual aproximado siguiendo la planicie de islas (Diamante a Río de la Plata), ajustado a la densidad de focos VIIRS 2012-2026. Reemplazar por capa oficial.",
+        "fecha": "2026-11-21"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -60.7,
+              -32.0
+            ],
+            [
+              -60.85,
+              -32.3
+            ],
+            [
+              -60.83,
+              -32.7
+            ],
+            [
+              -60.7,
+              -32.95
+            ],
+            [
+              -60.45,
+              -33.15
+            ],
+            [
+              -60.22,
+              -33.35
+            ],
+            [
+              -59.8,
+              -33.65
+            ],
+            [
+              -59.4,
+              -33.85
+            ],
+            [
+              -59.05,
+              -34.1
+            ],
+            [
+              -58.8,
+              -34.25
+            ],
+            [
+              -58.55,
+              -34.42
+            ],
+            [
+              -58.35,
+              -34.3
+            ],
+            [
+              -58.4,
+              -33.95
+            ],
+            [
+              -58.7,
+              -33.72
+            ],
+            [
+              -59.05,
+              -33.62
+            ],
+            [
+              -59.4,
+              -33.45
+            ],
+            [
+              -59.8,
+              -33.15
+            ],
+            [
+              -60.1,
+              -32.85
+            ],
+            [
+              -60.35,
+              -32.55
+            ],
+            [
+              -60.5,
+              -32.25
+            ],
+            [
+              -60.55,
+              -32.0
+            ],
+            [
+              -60.7,
+              -32.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

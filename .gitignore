@@ -9,7 +9,10 @@ venv/
 data/raw/**
 data/interim/**
 data/processed/**
+!data/**/
 !data/**/.gitkeep
+# Los límites del área de estudio son livianos y definen el proyecto: se versionan
+!data/raw/limites/**
 
 # Python
 __pycache__/
