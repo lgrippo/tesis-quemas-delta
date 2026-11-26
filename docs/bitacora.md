@@ -4,7 +4,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
-## 2026-11-26 · Lectura de los gráficos y distribución por zonas
+## 2026-11-26 · Lectura de los gráficos, distribución por zonas y altura del río
 
 **Qué se hizo**
 - Se interpretaron los gráficos del notebook `01_eda_focos` (ejercicio de observaciones).
@@ -34,6 +34,30 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 3. **La zona más afectada cambia según el año:** el riesgo no está fijo en un lugar. El modelo debe trabajar por celda/zona, no con el Delta como un todo.
 
 **Nota:** las zonas son bandas de latitud aproximadas y tienen distinta superficie; los porcentajes no están normalizados por área.
+
+**Altura del río (misma sesión)**
+- Se descargó el listado de series del INA (`data/raw/rio/series_ina.geojson`, 1.144 series de altura) y se eligieron 6 estaciones de Prefectura ([D-010](decisiones.md#d-010)).
+- Se creó y corrió `src/ingesta/rio.py`: 41.051 registros de 6 estaciones, 2012–2026.
+
+**Altura media anual del río (m), promediando primero por día**
+
+| Año | Diamante | Rosario | San Nicolás | San Pedro | Ibicuy | Zárate |
+|---|---|---|---|---|---|---|
+| 2014 | 3,98 | 3,65 | 2,86 | 2,08 | 1,05 | 0,89 |
+| 2016 | 4,69 | 4,17 | 3,44 | 2,82 | 1,69 | 1,26 |
+| 2019 | 3,54 | 3,14 | 2,56 | 1,88 | 1,02 | 0,98 |
+| **2020** | **1,45** | **1,16** | **1,02** | **0,69** | **0,17** | **0,62** |
+| **2021** | **1,19** | **0,90** | **0,80** | **0,57** | **0,06** | **0,55** |
+| **2022** | **1,67** | **1,28** | **1,01** | **0,74** | **0,16** | **0,60** |
+| 2023 | 2,96 | 2,48 | 1,92 | 1,29 | 0,63 | 0,78 |
+| 2025 | 2,07 | 1,72 | 1,15 | 0,92 | 0,25 | 0,73 |
+
+**Hallazgos**
+- En 2020–2022 el río estuvo entre 2 y 3 metros por debajo de los años normales en Rosario y Diamante: son exactamente los años con más focos. Primera evidencia directa a favor de la hipótesis de la tesis.
+- 2016 fue el año más alto del período (crecida) y uno de los de menos focos (328).
+- El mínimo en Rosario fue −0,43 m (12/01/2022), en coincidencia con un pico de focos en enero de 2022.
+- En el Delta inferior (Zárate) la variación entre años es mucho menor: el nivel está amortiguado por el Río de la Plata.
+- Algunos años tienen más de un registro por día (p. ej. 2016–2017, cada 6 horas): hay que promediar por día antes de analizar ([D-011](decisiones.md#d-011)).
 
 ---
 

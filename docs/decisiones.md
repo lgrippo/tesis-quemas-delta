@@ -15,6 +15,7 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 | [D-008](#d-008) | Descartar detecciones de baja confianza | Vigente |
 | [D-009](#d-009) | Los datos crudos no se modifican; la limpieza va en el procesamiento | Vigente |
 | [D-010](#d-010) | Altura del río: 6 estaciones de Prefectura (INA), 2 por zona del Delta | Vigente |
+| [D-011](#d-011) | Altura del río: promediar por día y comparar cada estación con su propia historia | Vigente |
 
 ---
 
@@ -95,3 +96,10 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Por qué:** tienen registros diarios continuos desde antes de 2012 hasta hoy, y cubren las tres zonas donde se distribuyen los focos.
 - **Alternativas descartadas:** estaciones satelitales `sat2` (empiezan en 2019–2020, no cubren la serie completa); puntos del Frente Delta (empiezan en 2025).
 - **A tener en cuenta:** en el Delta inferior el nivel está influido por las mareas y las sudestadas del Río de la Plata, no solo por el caudal del Paraná.
+
+## D-011
+**Altura del río: promedio diario y comparación con la propia historia** · 2026-11-26 · Vigente
+
+- **Contexto:** algunos años tienen varias mediciones por día (hasta 8, cada 3–6 horas) y otros una sola. Además, cada estación tiene su propio "cero" de escala y el río baja en pendiente hacia el mar, así que las alturas de distintas estaciones no son comparables entre sí.
+- **Decisión:** (1) en el procesamiento, promediar las mediciones de cada día; (2) para el modelo, expresar la altura de cada estación respecto de su propio comportamiento normal (por ejemplo, diferencia con su promedio histórico del mismo mes), en lugar de usar los metros absolutos.
+- **Por qué:** evita que los días con más mediciones pesen más, y permite comparar "qué tan bajo está el río" en todas las zonas con una misma escala.
