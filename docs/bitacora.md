@@ -4,6 +4,39 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-11-26 · Lectura de los gráficos y distribución por zonas
+
+**Qué se hizo**
+- Se interpretaron los gráficos del notebook `01_eda_focos` (ejercicio de observaciones).
+- Se generó `reports/figures/eda_focos_mapa_referencias.png`: el mapa de densidad con ciudades, norte y tres zonas aproximadas por latitud (superior: norte de −33,0°; medio: −33,0° a −33,6°; inferior: sur de −33,6°).
+
+**Resultados: porcentaje de focos por zona (2012–2026, ambos satélites)**
+
+| Zona | Referencia | % de focos |
+|---|---|---|
+| Superior | Diamante – Rosario/Victoria | 23 % |
+| Medio | Rosario – San Pedro | 40 % |
+| Inferior | San Pedro – Tigre | 37 % |
+
+| Año | Superior | Medio | Inferior |
+|---|---|---|---|
+| 2014 | 12 % | 17 % | 71 % |
+| 2018 | 59 % | 22 % | 20 % |
+| 2020 | 37 % | 50 % | 13 % |
+| 2021 | 8 % | 35 % | 56 % |
+| 2022 | 13 % | 48 % | 39 % |
+| 2023 | 2 % | 16 % | 82 % |
+| 2025 | 46 % | 20 % | 35 % |
+
+**Hallazgos**
+1. **Estacionalidad:** agosto es el mes con más focos casi todos los años (temporada julio–septiembre).
+2. **Años extremos:** 2020 y 2022 concentran la mayor cantidad de focos; en 2023 hubo un pico atípico en enero–marzo. Coinciden con la bajante del Paraná y la sequía.
+3. **La zona más afectada cambia según el año:** el riesgo no está fijo en un lugar. El modelo debe trabajar por celda/zona, no con el Delta como un todo.
+
+**Nota:** las zonas son bandas de latitud aproximadas y tienen distinta superficie; los porcentajes no están normalizados por área.
+
+---
+
 ## 2026-11-23 · Documentación del proyecto
 
 **Qué se hizo**

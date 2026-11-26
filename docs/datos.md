@@ -5,9 +5,9 @@ Estado de cada fuente: **Descargada**, **Pendiente**, **En evaluación**.
 | Fuente | Archivo(s) | Estado |
 |---|---|---|
 | Focos de calor VIIRS S-NPP (NASA FIRMS) | `data/raw/firms/focos_viirs_snpp.csv` | Descargada |
-| Focos de calor VIIRS NOAA-20 (NASA FIRMS) | `data/raw/firms/focos_viirs_noaa20.csv` | Pendiente |
+| Focos de calor VIIRS NOAA-20 (NASA FIRMS) | `data/raw/firms/focos_viirs_noaa20.csv` | Descargada |
 | Área de estudio | `data/raw/limites/area_estudio_provisoria.geojson` | Provisoria |
-| Altura del río Paraná | `data/raw/rio/` | Pendiente |
+| Altura del río Paraná (INA) | `data/raw/rio/altura_*.csv` | Script listo, descarga pendiente |
 | Clima (ERA5 / SMN) | `data/raw/clima/` | Pendiente |
 | Cobertura del suelo (MapBiomas Argentina) | `data/raw/mapbiomas/` | Pendiente |
 | Existencias y movimientos bovinos (SENASA) | `data/raw/senasa/` | Pendiente |
@@ -48,7 +48,7 @@ Estado de cada fuente: **Descargada**, **Pendiente**, **En evaluación**.
 | 2 | Conservar solo `type = 0` (o sin tipo, en NRT) | [D-007](decisiones.md#d-007) |
 | 3 | Conservar solo los focos dentro del polígono del área de estudio | [D-006](decisiones.md#d-006) |
 
-### Cantidades (S-NPP, al 2026-11-21)
+### Cantidades (solo S-NPP, al 2026-11-21)
 
 | Etapa | Focos |
 |---|---|
@@ -56,9 +56,17 @@ Estado de cada fuente: **Descargada**, **Pendiente**, **En evaluación**.
 | Después de la limpieza | 115.659 |
 | Dentro del área de estudio | 90.478 |
 
+### Cantidades (S-NPP + NOAA-20, al 2026-11-23)
+
+| Etapa | Focos |
+|---|---|
+| Archivos crudos | 289.118 (S-NPP 158.611 · NOAA-20 130.507) |
+| Después de la limpieza | 212.856 |
+| Dentro del área de estudio | 170.196 |
+
 ### Problemas conocidos
 
-- **Huecos de datos** de S-NPP en plena temporada (p. ej. 31/07–09/08/2022; algunos días de 2024 y julio de 2026). Se cubrirán con NOAA-20.
+- **Huecos de datos** de S-NPP en plena temporada (p. ej. 31/07–09/08/2022; algunos días de 2024 y julio de 2026). NOAA-20 los cubre (verificado en agosto de 2022).
 - **0 focos del 4 al 19/11/2026** en datos NRT: a verificar.
 - **El archivo de S-NPP ya viene sin focos de baja confianza** (filtrados por una versión anterior del script).
 
@@ -73,3 +81,32 @@ Estado de cada fuente: **Descargada**, **Pendiente**, **En evaluación**.
 - **Origen:** trazado a mano siguiendo la planicie de islas entre Diamante y el Río de la Plata, ajustado a la densidad de focos 2012–2026.
 - **Estado:** provisorio ([D-006](decisiones.md#d-006)). Reemplazar por capa oficial.
 - **Se versiona en Git** (es liviano y define el proyecto), a diferencia del resto de `data/`.
+
+---
+
+## Altura del río Paraná (INA)
+
+- **Qué es:** altura hidrométrica diaria (en metros, respecto del cero de cada escala) medida por Prefectura Naval.
+- **Fuente:** API del Sistema de Alerta Hidrológico del INA — `https://alerta.ina.gob.ar/a5` (sin clave). Variable 2 = "Altura hidrométrica".
+- **Script:** `src/ingesta/rio.py` · **Parámetros:** `config.yaml` → `rio`
+- **Listado de todas las series disponibles:** `data/raw/rio/series_ina.geojson` (descargado el 2026-11-26).
+- **Período:** desde 2012-01-01.
+
+| Estación | series_id | Zona del Delta |
+|---|---|---|
+| Diamante | 31 | Superior |
+| Rosario | 34 | Superior |
+| San Nicolás | 36 | Medio |
+| San Pedro | 38 | Medio |
+| Ibicuy | 45 | Inferior |
+| Zárate | 40 | Inferior |
+
+### Columnas
+| Columna | Significado |
+|---|---|
+| `fecha` | Fecha y hora de la medición (UTC) |
+| `altura_m` | Altura del río en metros |
+| `estacion`, `zona` | Agregadas en `altura_todas.csv` |
+
+### A tener en cuenta
+- Cada estación tiene su propio "cero" de escala: las alturas de distintas estaciones no se comparan directamente entre sí; se compara cada estación con su propia historia.

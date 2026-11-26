@@ -14,6 +14,7 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 | [D-007](#d-007) | Descartar detecciones tipo 2 (fuente fija) y tipo 3 (costa afuera) | Vigente (tipo 3 a revisar) |
 | [D-008](#d-008) | Descartar detecciones de baja confianza | Vigente |
 | [D-009](#d-009) | Los datos crudos no se modifican; la limpieza va en el procesamiento | Vigente |
+| [D-010](#d-010) | Altura del río: 6 estaciones de Prefectura (INA), 2 por zona del Delta | Vigente |
 
 ---
 
@@ -85,3 +86,12 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Decisión:** `data/raw/` guarda los datos tal como los entrega cada fuente. Toda limpieza se hace después y se guarda en `data/interim/`.
 - **Por qué:** si una limpieza resulta equivocada, se puede rehacer sin volver a descargar. Es una práctica estándar de reproducibilidad.
 - **Excepción conocida:** `focos_viirs_snpp.csv` ya tiene descartados los focos de baja confianza (ver [D-008](#d-008)). Para que quede 100 % crudo, se puede volver a descargar con `python src/ingesta/firms.py --forzar`.
+
+## D-010
+**Altura del río: 6 estaciones de Prefectura, 2 por zona** · 2026-11-26 · Vigente
+
+- **Contexto:** la API del INA tiene 1.144 series de altura hidrométrica (variable 2) en todo el país; más de 90 están en la zona del Delta, de distintas fuentes (Prefectura, estaciones satelitales nuevas, puntos del Frente Delta).
+- **Decisión:** usar las series de Prefectura Naval (`alturas_prefe`) de Diamante y Rosario (zona superior), San Nicolás y San Pedro (medio), Ibicuy y Zárate (inferior).
+- **Por qué:** tienen registros diarios continuos desde antes de 2012 hasta hoy, y cubren las tres zonas donde se distribuyen los focos.
+- **Alternativas descartadas:** estaciones satelitales `sat2` (empiezan en 2019–2020, no cubren la serie completa); puntos del Frente Delta (empiezan en 2025).
+- **A tener en cuenta:** en el Delta inferior el nivel está influido por las mareas y las sudestadas del Río de la Plata, no solo por el caudal del Paraná.

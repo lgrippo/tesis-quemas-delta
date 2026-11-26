@@ -35,3 +35,17 @@ firms:
   # El filtro de confianza se aplica en el procesamiento, no en la descarga:
   # data/raw guarda los datos tal como los entrega la NASA.
   descartar_baja_confianza: true
+
+rio:
+  # API del Sistema de Alerta Hidrológico del INA (sin clave).
+  # var_id 2 = "Altura hidrométrica". Listado completo: data/raw/rio/series_ina.geojson
+  url_base: https://alerta.ina.gob.ar/a5
+  inicio: "2012-01-01"
+  # Estaciones de Prefectura Naval sobre el Paraná, repartidas en las tres zonas del Delta.
+  estaciones:
+    - {series_id: 31, nombre: Diamante,    zona: superior}
+    - {series_id: 34, nombre: Rosario,     zona: superior}
+    - {series_id: 36, nombre: San Nicolas, zona: medio}
+    - {series_id: 38, nombre: San Pedro,   zona: medio}
+    - {series_id: 45, nombre: Ibicuy,      zona: inferior}
+    - {series_id: 40, nombre: Zarate,      zona: inferior}

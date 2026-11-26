@@ -80,3 +80,22 @@ EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en l
 **La operación clave — el recorte espacial:** cada foco tiene latitud y longitud. `geopandas` los convierte en puntos y, con la función `within` ("dentro de"), pregunta para cada punto si está adentro del polígono. Se conservan solo los que responden "sí".
 
 **Cómo explicarlo en la defensa:** "Limpié los datos eliminando detecciones que no corresponden a quemas de vegetación, como fuentes industriales fijas, y los recorté al área de estudio con una operación espacial. Eso redujo los 158 mil focos iniciales a unos 90 mil focos de vegetación dentro del Delta."
+
+---
+
+## 5. `src/ingesta/rio.py` — descarga de la altura del río
+
+**Qué hace:** le pide al INA la altura diaria del Paraná en 6 estaciones de Prefectura (dos por zona del Delta), desde 2012 hasta hoy, y guarda un CSV por estación y uno con todas juntas.
+
+**Paso a paso:**
+1. **Lee la lista de estaciones** de `config.yaml`. Cada estación tiene un número de serie (`series_id`) que identifica sus mediciones en el INA.
+2. **Pide los datos año por año**, para que cada consulta sea liviana: unas 15 consultas por estación.
+3. **Convierte la respuesta en una tabla** de dos columnas: fecha y altura en metros.
+4. **Guarda un archivo por estación** y, al final, uno combinado con la estación y la zona de cada medición.
+5. Si un archivo ya existe, no lo vuelve a descargar (igual que `firms.py`).
+
+**Cómo se eligieron las estaciones:** primero se descargó el listado completo de series del INA (`series_ina.geojson`) y se filtraron las que están sobre el Paraná en el Delta. Se eligieron las de Prefectura porque tienen datos continuos desde antes de 2012 ([D-010](decisiones.md#d-010)).
+
+**Diferencia con FIRMS:** el INA no pide clave y entrega los datos por estación (un punto fijo), mientras que FIRMS entrega focos en cualquier lugar del mapa.
+
+**Cómo explicarlo en la defensa:** "La altura del río la obtuve de la API pública del Instituto Nacional del Agua, con registros diarios de seis estaciones de Prefectura distribuidas a lo largo del Delta, para poder relacionar el nivel del río con la ocurrencia de focos en cada zona."
