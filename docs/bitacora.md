@@ -4,6 +4,50 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-01 · Preparación de la entrega del Proyecto de Trabajo Final
+
+**Qué se hizo**
+- Se actualizó el proyecto de tesis con la sección "6. Estudio de factibilidad y resultados preliminares" (datos obtenidos, limpieza, hallazgos, correlación río–focos y Figura 1); el plan de trabajo pasó a ser la sección 7.
+- Se generó la versión en Word con el formato de la Universidad Austral (carátula con logo, Resumen, Índice, Times New Roman, subtítulos con ➢): `docs/entregas/MEDGC_Plan_TF_Luisina_Grippo.docx` (y su PDF).
+
+**Pendientes**
+- [ ] Revisar el Word completo.
+- [ ] Decidir si el repositorio de GitHub pasa a público antes de entregar (o quitar el enlace).
+- [ ] Entregar a la encargada de seguimiento (objetivo: viernes 04/12).
+
+---
+
+## 2026-11-26 (madrugada) · Notebook 02: río vs. focos
+
+**Qué se hizo**
+- Se creó `notebooks/02_rio_vs_focos.ipynb`: altura diaria, anomalía mensual del río, focos por mes, gráfico conjunto y correlación de Spearman (total y por zona).
+- Se probó con los datos reales antes de pasarlo (Luisina todavía no lo corrió).
+- Se decidió contar focos de un solo satélite para comparar años ([D-012](decisiones.md#d-012)).
+
+**Resultados preliminares (S-NPP, 179 meses, 2012-01 a 2026-11)**
+
+| Período | Correlación de Spearman (anomalía del río vs. focos) |
+|---|---|
+| Todos los meses | **−0,55** |
+| Temporada (julio–septiembre) | **−0,61** |
+
+| Zona | Todos los meses | Temporada |
+|---|---|---|
+| Superior | −0,45 | −0,57 |
+| Medio | −0,58 | **−0,67** |
+| Inferior | −0,54 | −0,50 |
+
+**Hallazgos**
+- Relación inversa moderada a fuerte: cuando el río está más bajo de lo normal, hay más focos. Es más fuerte en temporada y en el Delta medio.
+- Entre 2020 y 2023 el río estuvo hasta 1,8 m por debajo de lo normal, y ahí están los grandes picos de focos.
+- **Matiz importante:** en 2024–2025 el río también estuvo bajo de lo normal, pero hubo pocos focos. La bajante favorece las quemas pero no alcanza sola: hay otros factores (lluvias, vegetación ya quemada, controles posteriores a 2020–2022, decisiones humanas). Es un punto para investigar y un argumento a favor de un modelo con varias variables.
+
+**Pendientes**
+- [ ] Luisina: correr el notebook 02 y completar sus observaciones.
+- [ ] Investigar por qué 2024–2025 tuvieron pocos focos con el río bajo.
+
+---
+
 ## 2026-11-26 · Lectura de los gráficos, distribución por zonas y altura del río
 
 **Qué se hizo**
