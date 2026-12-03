@@ -103,3 +103,19 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Contexto:** algunos años tienen varias mediciones por día (hasta 8, cada 3–6 horas) y otros una sola. Además, cada estación tiene su propio "cero" de escala y el río baja en pendiente hacia el mar, así que las alturas de distintas estaciones no son comparables entre sí.
 - **Decisión:** (1) en el procesamiento, promediar las mediciones de cada día; (2) para el modelo, expresar la altura de cada estación respecto de su propio comportamiento normal (por ejemplo, diferencia con su promedio histórico del mismo mes), en lugar de usar los metros absolutos.
 - **Por qué:** evita que los días con más mediciones pesen más, y permite comparar "qué tan bajo está el río" en todas las zonas con una misma escala.
+
+## D-012
+**Contar los focos de un solo satélite (S-NPP) para comparar años** · 2026-11-26 · Vigente
+
+- **Contexto:** desde 2018 hay dos satélites con VIIRS (S-NPP y NOAA-20). Si se suman los focos de ambos, los años recientes parecen tener más focos solo porque hay más pasadas.
+- **Decisión:** en las comparaciones entre años y en la correlación con el río se cuentan solo los focos de S-NPP, que cubre toda la serie desde 2012.
+- **Por qué:** así todos los años se miden con la misma "vara". Con ambos satélites la correlación quedaba artificialmente más fuerte (−0,61 frente a −0,55 en el total).
+
+## D-013
+**Qué predice el modelo: al menos un foco en la semana siguiente** · 2026-12-03 · Vigente
+
+- **Contexto:** sugerencia de Nanda (seguimiento de tesis) al revisar el Proyecto de Trabajo Final: precisar qué va a representar el mapa.
+- **Decisión:** el primer modelo estima, para cada celda de 1 km, la probabilidad de detectar al menos un foco de calor durante la semana siguiente. La predicción se emite al cierre de cada semana y usa solo los datos disponibles en ese momento, considerando la demora con que se publica cada fuente.
+- **Por qué:** define con precisión la variable objetivo y evita la fuga de información (usar, sin darse cuenta, datos que en la realidad todavía no se conocerían). Reemplaza la idea anterior de predecir a 7 y 14 días.
+- **Pregunta central agregada:** cuánto mejora el pronóstico al sumar la altura del Paraná a la meteorología y al historial de focos. Se responde comparando modelos anidados (a: historial + estacionalidad; b: a + clima; c: b + río) sobre las mismas semanas.
+

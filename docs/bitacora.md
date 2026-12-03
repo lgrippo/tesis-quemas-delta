@@ -4,6 +4,21 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-03 · Respuesta de Nanda y correcciones del Proyecto de Trabajo Final
+
+**Qué se hizo**
+- Nanda aprobó el tema y la estructura del proyecto. Pidió precisar el objetivo y la metodología.
+- Nanda propuso como director interno a Andrés Farall (sede Pilar). Luisina le escribió por WhatsApp y le compartió el proyecto.
+- Correcciones en el Word: resumen, objetivos específicos (nuevo objetivo 4 sobre el aporte de la altura del río; ahora son 6), unidad de análisis y medición de los objetivos → [D-013](decisiones.md#d-013).
+- Se registró en decisiones la [D-012](decisiones.md#d-012), que estaba mencionada pero faltaba.
+- Se armó una guía diaria de tareas de diciembre a febrero (planilla externa).
+
+**Pendientes**
+- [ ] Entregar el TF corregido (viernes 04/12).
+- [ ] Coordinar una charla con Andrés Farall; luego elegir con él y Nanda el codirector externo.
+
+---
+
 ## 2026-12-01 · Preparación de la entrega del Proyecto de Trabajo Final
 
 **Qué se hizo**
