@@ -4,6 +4,17 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-04 · Versión final del Proyecto de Trabajo Final
+
+**Qué se hizo**
+- Ajustes finales al TF: director Andrés Farall en la carátula; NDWI (agua superficial) y NDMI (humedad de la vegetación) diferenciados; fuente de clima actualizada (ERA5-Land y ERA5 vía Open-Meteo, SMN para validar); clima agregado a "Datos obtenidos" y al estado de avance (al 4/12); requerimiento de orientación experta adaptado a una dirección en modelado predictivo.
+- Se corrigió una página en blanco antes de la Bibliografía (17 páginas).
+
+**Pendientes**
+- [ ] Entregar el TF a Nanda y compartirlo con Andrés.
+
+---
+
 ## 2026-12-03 · Respuesta de Nanda y correcciones del Proyecto de Trabajo Final
 
 **Qué se hizo**
