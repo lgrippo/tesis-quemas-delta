@@ -99,3 +99,24 @@ EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en l
 **Diferencia con FIRMS:** el INA no pide clave y entrega los datos por estación (un punto fijo), mientras que FIRMS entrega focos en cualquier lugar del mapa.
 
 **Cómo explicarlo en la defensa:** "La altura del río la obtuve de la API pública del Instituto Nacional del Agua, con registros diarios de seis estaciones de Prefectura distribuidas a lo largo del Delta, para poder relacionar el nivel del río con la ocurrencia de focos en cada zona."
+
+## 6. `src/ingesta/clima.py` — descarga de datos climáticos
+
+**Qué hace:** le pide a Open-Meteo el clima diario de ERA5-Land (lluvia, temperatura, humedad, viento y evapotranspiración) en 3 puntos del Delta, uno por zona, desde 2012 hasta hace 6 días. Guarda un CSV por zona y uno con todas juntas.
+
+**Conceptos nuevos:**
+- **Reanálisis:** combina todas las observaciones disponibles (estaciones, satélites, globos) con un modelo físico de la atmósfera, y produce datos completos para cualquier punto del mapa. Por eso sirve en las islas, donde no hay estaciones.
+- **ERA5-Land:** el reanálisis de Copernicus (Unión Europea) para superficies terrestres, con celdas de ~11 km.
+- **Demora de publicación:** ERA5-Land tarda unos 5 días en publicarse. El script descarga hasta hoy menos 6 días.
+
+**Paso a paso:**
+1. **Lee de `config.yaml`** los puntos, las variables y la fecha de inicio. Para agregar una variable o un punto se cambia el config, no el script.
+2. **Pide los datos año por año** para cada punto, igual que `rio.py`.
+3. **Convierte la respuesta en una tabla:** Open-Meteo devuelve un JSON con una lista de fechas y una lista por variable; pandas lo transforma directamente en columnas.
+4. **Guarda un archivo por zona** y uno combinado con la zona y las coordenadas.
+5. **Hace un control rápido:** muestra la lluvia anual por zona (en el Delta tendría que rondar los 900–1.200 mm) y cuántos días faltan por variable.
+
+**Diferencia con `rio.py`:** el INA devuelve un CSV y Open-Meteo un JSON; además, acá el punto lo elegimos nosotros (cualquier coordenada) y no es una estación fija.
+
+**Cómo explicarlo en la defensa:** "Las variables meteorológicas provienen del reanálisis ERA5-Land de Copernicus, que ofrece series diarias continuas en cualquier punto del territorio, incluidas las islas del Delta, donde no hay estaciones meteorológicas. Lo descargué con la API de Open-Meteo y tuve en cuenta su demora de publicación para no usar, al predecir, datos que todavía no estarían disponibles."
+

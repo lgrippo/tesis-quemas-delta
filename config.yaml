@@ -49,3 +49,27 @@ rio:
     - {series_id: 38, nombre: San Pedro,   zona: medio}
     - {series_id: 45, nombre: Ibicuy,      zona: inferior}
     - {series_id: 40, nombre: Zarate,      zona: inferior}
+
+clima:
+  # Reanálisis de Copernicus a través de la API de Open-Meteo (sin clave).
+  # Se publica con unos 5 días de demora: el script descarga hasta hoy menos 6 días.
+  url: https://archive-api.open-meteo.com/v1/archive
+  # Se piden los dos modelos. Para cada variable se usa el primero que la tenga:
+  # ERA5-Land (~11 km) si existe; si no (lluvia, viento, evapotranspiración), ERA5 (~25 km).
+  modelos: [era5_land, era5]
+  inicio: "2012-01-01"
+  zona_horaria: America/Argentina/Buenos_Aires
+  variables_diarias:
+    - precipitation_sum           # lluvia del día (mm)
+    - temperature_2m_max          # temperatura máxima (°C)
+    - temperature_2m_mean         # temperatura media (°C)
+    - relative_humidity_2m_min    # humedad relativa mínima (%)
+    - relative_humidity_2m_mean   # humedad relativa media (%)
+    - wind_speed_10m_max          # viento máximo (km/h)
+    - et0_fao_evapotranspiration  # evapotranspiración de referencia (mm)
+  # Primera versión: un punto por zona, en el centro de los focos de esa zona
+  # (promedio de lat/lon de los focos 2012-2026, data/interim/focos_delta.csv). Ver D-014.
+  puntos:
+    - {zona: superior, lat: -32.72, lon: -60.47}
+    - {zona: medio,    lat: -33.30, lon: -59.93}
+    - {zona: inferior, lat: -33.84, lon: -59.10}

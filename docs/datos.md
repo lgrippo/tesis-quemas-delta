@@ -110,3 +110,33 @@ Estado de cada fuente: **Descargada**, **Pendiente**, **En evaluación**.
 
 ### A tener en cuenta
 - Cada estación tiene su propio "cero" de escala: las alturas de distintas estaciones no se comparan directamente entre sí; se compara cada estación con su propia historia.
+
+## Clima diario (ERA5-Land y ERA5 vía Open-Meteo)
+
+- **Qué es:** variables meteorológicas diarias del reanálisis ERA5-Land de Copernicus (~11 km).
+- **Fuente:** API histórica de Open-Meteo — `https://archive-api.open-meteo.com/v1/archive` (sin clave), con `models=era5_land,era5`. Cada variable sale de ERA5-Land si la tiene y, si no, de ERA5 (~25 km): lluvia, viento y evapotranspiración vienen de ERA5.
+- **Script:** `src/ingesta/clima.py` · **Parámetros:** `config.yaml` → `clima` · **Decisión:** [D-014](decisiones.md#d-014)
+- **Período:** desde 2012-01-01 hasta la fecha de descarga menos 6 días (demora de publicación).
+- **Puntos (centro de los focos de cada zona):**
+
+| Zona | Latitud | Longitud |
+|---|---|---|
+| Superior | −32,72 | −60,47 |
+| Medio | −33,30 | −59,93 |
+| Inferior | −33,84 | −59,10 |
+
+### Columnas
+| Columna | Significado | Unidad |
+|---|---|---|
+| `fecha` | Día (hora de Argentina) | — |
+| `precipitation_sum` | Lluvia del día | mm |
+| `temperature_2m_max` / `temperature_2m_mean` | Temperatura máxima / media a 2 m | °C |
+| `relative_humidity_2m_min` / `relative_humidity_2m_mean` | Humedad relativa mínima / media | % |
+| `wind_speed_10m_max` | Viento máximo a 10 m | km/h |
+| `et0_fao_evapotranspiration` | Evapotranspiración de referencia (agua que "pide" la atmósfera) | mm |
+| `zona`, `lat`, `lon` | Agregadas en `clima_todas.csv` | — |
+
+### A tener en cuenta
+- Es un dato modelado, no medido: representa el promedio de una celda de ~11 km, no un punto exacto.
+- Pendiente: comparar con una estación del SMN para validar.
+

@@ -119,3 +119,15 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Por qué:** define con precisión la variable objetivo y evita la fuga de información (usar, sin darse cuenta, datos que en la realidad todavía no se conocerían). Reemplaza la idea anterior de predecir a 7 y 14 días.
 - **Pregunta central agregada:** cuánto mejora el pronóstico al sumar la altura del Paraná a la meteorología y al historial de focos. Se responde comparando modelos anidados (a: historial + estacionalidad; b: a + clima; c: b + río) sobre las mismas semanas.
 
+## D-014
+**Clima: ERA5-Land a través de Open-Meteo, un punto por zona (primera versión)** · 2026-12-03 · Vigente
+
+- **Contexto:** la bajante no alcanza para explicar todos los años (2024–25 tuvo río bajo y pocos focos). Hace falta lluvia, temperatura, humedad y viento.
+- **Decisión:** usar el reanálisis ERA5-Land (~11 km, desde 1950) mediante la API de Open-Meteo. Primera versión: series diarias en 3 puntos, uno por zona del Delta, ubicado en el centro de los focos de esa zona (promedio de latitud y longitud de los focos 2012–2026).
+- **Por qué:** un reanálisis da datos en cualquier punto, incluso en las islas, donde no hay estaciones; la API no pide clave; ERA5-Land tiene mejor resolución que ERA5 (~25 km).
+- **Alternativas:** estaciones del SMN (mediciones reales, pero pocas, ninguna en las islas y con serie histórica difícil de obtener). Quedan para **validar** ERA5-Land, por ejemplo contra Rosario Aero.
+- **A tener en cuenta:** ERA5-Land se publica con unos 5 días de demora. Para respetar [D-013](#d-013), las variables de clima del modelo tienen que cortar al menos 5 días antes de la fecha de predicción.
+- **Corrección (mismo día):** en Open-Meteo, ERA5-Land no trae lluvia, viento ni evapotranspiración (la primera descarga los dejó vacíos). Se piden los dos modelos a la vez: para cada variable se usa ERA5-Land si la tiene y, si no, ERA5 (~25 km). El script informa de qué modelo salió cada variable.
+- **Experimento pendiente (Actividad 4):** comparar el modelo con clima hasta el día de la predicción frente a clima cortado 5 días antes. Si la diferencia es mínima, la demora no importa; si es grande, evaluar completar esos días (otra fuente, o pronósticos). Se descartó rellenar con estaciones del SMN porque el modelo recibiría al predecir un dato distinto del que usó para aprender.
+- **Más adelante (Actividad 2):** pasar de 3 puntos a una grilla de puntos cada 0,1° sobre el área de estudio.
+

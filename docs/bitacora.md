@@ -12,9 +12,15 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 - Correcciones en el Word: resumen, objetivos específicos (nuevo objetivo 4 sobre el aporte de la altura del río; ahora son 6), unidad de análisis y medición de los objetivos → [D-013](decisiones.md#d-013).
 - Se registró en decisiones la [D-012](decisiones.md#d-012), que estaba mencionada pero faltaba.
 - Se armó una guía diaria de tareas de diciembre a febrero (planilla externa).
+- Datos climáticos: se eligió ERA5-Land vía Open-Meteo ([D-014](decisiones.md#d-014)) y se escribió `src/ingesta/clima.py` (sección `clima` en `config.yaml`). Documentado en `guia_codigo.md` (sección 6) y `datos.md`.
+
+**Resultados del clima** (3 zonas, 2012-01-01 a 2026-11-26, sin datos faltantes)
+- Primera descarga con lluvia, viento y evapotranspiración vacíos (ERA5-Land no los trae en Open-Meteo) → se agregó ERA5 como respaldo. Segunda descarga cortada por el límite de pedidos por minuto (HTTP 429) → el script ahora espera y reintenta.
+- Lluvia anual (mm): 2020–2022 muy secos (496–682 mm en las tres zonas), 2023 todavía bajo (792–874), 2024–2025 cerca de lo normal (820–1.022). Primera pista para explicar por qué 2024–25 tuvo pocos focos con el río bajo: llovió bastante más.
 
 **Pendientes**
 - [ ] Entregar el TF corregido (viernes 04/12).
+- [x] Correr `clima.py` y revisar el control de lluvia anual.
 - [ ] Coordinar una charla con Andrés Farall; luego elegir con él y Nanda el codirector externo.
 
 ---
