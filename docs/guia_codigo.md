@@ -120,3 +120,18 @@ EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en l
 
 **Cómo explicarlo en la defensa:** "Las variables meteorológicas provienen del reanálisis ERA5-Land de Copernicus, que ofrece series diarias continuas en cualquier punto del territorio, incluidas las islas del Delta, donde no hay estaciones meteorológicas. Lo descargué con la API de Open-Meteo y tuve en cuenta su demora de publicación para no usar, al predecir, datos que todavía no estarían disponibles."
 
+## 7. `notebooks/03_clima_vs_focos.ipynb` — ¿el clima explica lo que el río no?
+
+**Qué hace:** pasa el clima diario a valores mensuales, lo junta con la anomalía del río y los focos (S-NPP), y compara cada temporada de quemas (julio a septiembre) año por año. Funciona solo: recalcula la anomalía del río en lugar de depender del notebook 02.
+
+**Conceptos nuevos:**
+- **Resumir según la variable:** la lluvia y la evapotranspiración se **suman** en el mes (importa el total); la temperatura, la humedad y el viento se **promedian** (importa un día típico).
+- **Balance hídrico** = lluvia − evapotranspiración. Negativo: la vegetación se está secando.
+- **Lluvia de los 3 meses previos:** suma móvil (`rolling(3).sum()`) corrida un mes (`shift(1)`) para no incluir el mes actual. Mide la humedad acumulada en el combustible antes de cada mes.
+- **Temporada previa vs. temporada:** la lluvia de enero a junio indica cómo llega el paisaje a la temporada de quemas; la de julio a septiembre, qué pasa durante.
+- **Correlación ≠ causa:** varias variables se mueven juntas (con poca lluvia también baja el río). Separar el aporte de cada una le corresponde al modelo (objetivo 4).
+
+**Gráficos que genera:** `clima_temporadas.png` (barras por año: focos, río y lluvia previa) y `clima_rio_temporadas_dispersion.png` (cada punto una temporada, coloreado por la lluvia previa, con escala logarítmica para que 2020 no aplaste al resto).
+
+**Cómo explicarlo en la defensa:** "La altura del río no explicaba por sí sola todos los años. Al incorporar el clima, comparé cada temporada de quemas con la lluvia acumulada en los meses previos, la temperatura y la humedad, y mostré que los años con más focos combinan río bajo y sequía previa. Por eso el modelo combina variables hidrológicas y meteorológicas."
+

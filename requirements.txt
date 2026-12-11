@@ -5,3 +5,4 @@ pyyaml>=6.0
 matplotlib>=3.7
 jupyter>=1.0
 geopandas>=1.0
+scipy

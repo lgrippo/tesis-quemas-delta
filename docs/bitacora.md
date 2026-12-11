@@ -4,6 +4,19 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-09 · Notebook 03: clima vs. focos
+
+**Qué se hizo**
+- Se armó `notebooks/03_clima_vs_focos.ipynb` (adelanto de la tarea del 10/12) y se probó con los datos reales: clima mensual, anomalía del río, focos S-NPP, tabla por temporada (jul–sep), correlaciones de Spearman y gráfico río × lluvia previa. Explicación en `guia_codigo.md` (sección 7).
+- Andrés Farall aceptó la dirección (mail del 3/12) y propuso como codirectora a Nanda o a Débora. El TF final se envió a ambos el 4/12.
+
+**Pendientes**
+- [ ] Luisina: correr el notebook 03 y escribir las observaciones.
+- [ ] Correr el notebook 02 en la carpeta del proyecto (no tiene resultados guardados).
+- [ ] Coordinar la primera reunión con Andrés.
+
+---
+
 ## 2026-12-04 · Versión final del Proyecto de Trabajo Final
 
 **Qué se hizo**
