@@ -4,6 +4,29 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-11 al 13 · Resultados del notebook 03 (clima vs. focos)
+
+**Qué se hizo**
+- Se instaló `scipy` (la necesita pandas para la correlación de Spearman; también explica por qué el notebook 02 no tenía resultados) y se agregó a `requirements.txt`.
+- Se corrió el notebook 03 y se revisó paso por paso.
+
+**Resultados (temporada jul–sep, S-NPP, 2012–2026)**
+- 2020 y 2024 tuvieron el río igual de bajo (−1,0 m), pero en 2024 la lluvia de enero a junio superó el promedio (548 frente a 471 mm) y en 2020 estuvo por debajo (372 mm); la humedad mínima de 2024 (48,4 %) fue más cercana a lo normal (51,8 %) que la de 2020 (44,0 %). En julio–septiembre 2024 llovió incluso menos que en 2020: la diferencia está en la lluvia **previa** a la temporada.
+- Relación dosis-respuesta: con río bajo y lluvia previa algo escasa en forma leve (2018, 2023) hay focos moderados; cuando ambas son fuertes (2020–2022), desastres. Con río alto pero sequía (2012–2013), unos 2.000 focos; con río alto y lluvia abundante (2014–2017), menos de 400.
+- Correlaciones de Spearman en temporada: humedad mínima −0,66; anomalía del río −0,61; lluvia de los 3 meses previos −0,57; balance hídrico −0,49; lluvia del mes −0,40; temperatura máxima +0,31; viento +0,11.
+- Conclusión: los incendios masivos ocurren cuando coinciden el río bajo y la falta de lluvia previa.
+
+**Hipótesis alternativas a evaluar con el modelo**
+- **Menos combustible:** después de las grandes quemas de 2020–2022, parte de la vegetación todavía se estaba recuperando en 2021 y 2023–2024 (2021 tuvo el río más bajo de la serie, −1,5 m, pero muchos menos focos que 2020). Se evaluará con el historial de quemas de cada celda.
+- **Cambios en el comportamiento humano:** después de 2020 hubo más visibilidad pública, controles y causas judiciales. Es difícil de medir directamente; buscar proxies (por ejemplo, cambios normativos o de fiscalización por año).
+- **Aporte propio del río:** como lluvia y río están relacionados, las correlaciones individuales no muestran si el río agrega información a la del clima. Se responde con modelos anidados (objetivo 4).
+
+**Pendientes**
+- [ ] Pegar las observaciones en el notebook 03, guardarlo con resultados y hacer commit.
+- [ ] Volver a correr el notebook 02 (ahora con scipy) y guardarlo.
+
+---
+
 ## 2026-12-09 · Notebook 03: clima vs. focos
 
 **Qué se hizo**
