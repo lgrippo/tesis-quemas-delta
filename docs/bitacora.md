@@ -4,6 +4,25 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-14 · Revisión del notebook 02
+
+**Qué se hizo**
+- Se volvió a correr el notebook 02 (ahora con `scipy`): correlación río–focos de −0,55 (todos los meses) y −0,61 (temporada); por zona en temporada, superior −0,57, medio −0,67, inferior −0,50.
+- La tabla de alturas por estación ahora se muestra de norte a sur (antes salía en orden alfabético y no se veía cómo baja la altura media hacia el Río de la Plata).
+- Se detectaron dos meses incompletos en el notebook 02 (enero de 2012 y noviembre de 2026) → [D-015](decisiones.md#d-015).
+
+**Hallazgo: en 2023 las quemas fueron en verano, no en la temporada habitual**
+- Los picos de 2023 fueron en enero (2.747 focos), febrero (1.987) y marzo (2.613): unos 7.350 focos entre enero y marzo, frente a solo 725 entre julio y septiembre.
+- Por eso, en el análisis por temporada del notebook 03 (julio a septiembre), 2023 aparece como un año moderado cuando en realidad fue grave. Las quemas se adelantaron al verano, en coincidencia con una sequía fuerte y el río bajo.
+- **A tener en cuenta:** la temporada de quemas más habitual es julio–septiembre, pero en años de sequía extrema puede haber quemas importantes en otros meses. Esto refuerza que el modelo prediga todas las semanas del año y no solo la temporada típica. Revisar en el procesamiento si conviene definir la "temporada" de forma flexible o analizar también el verano.
+- Mencionar este punto en las observaciones de los notebooks 02 y 03.
+
+**Pendientes**
+- [ ] Completar las observaciones del notebook 02.
+- [ ] Agregar la nota sobre 2023 en las observaciones del notebook 03.
+
+---
+
 ## 2026-12-11 al 13 · Resultados del notebook 03 (clima vs. focos)
 
 **Qué se hizo**

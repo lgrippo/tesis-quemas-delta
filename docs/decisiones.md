@@ -131,3 +131,11 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Experimento pendiente (Actividad 4):** comparar el modelo con clima hasta el día de la predicción frente a clima cortado 5 días antes. Si la diferencia es mínima, la demora no importa; si es grande, evaluar completar esos días (otra fuente, o pronósticos). Se descartó rellenar con estaciones del SMN porque el modelo recibiría al predecir un dato distinto del que usó para aprender.
 - **Más adelante (Actividad 2):** pasar de 3 puntos a una grilla de puntos cada 0,1° sobre el área de estudio.
 
+## D-015
+**Usar solo períodos completos (meses o semanas)** · 2026-12-14 · Vigente
+
+- **Contexto:** al revisar el notebook 02 se vio que incluye dos meses incompletos: enero de 2012 (los focos VIIRS empiezan el 20 de enero) y noviembre de 2026 (los datos llegan hasta la fecha de descarga). Esos meses tienen menos focos por tener menos días, no por haber menos quemas.
+- **Decisión:** en el procesamiento final (Actividad 3) y en el modelo se usarán solo períodos completos: se descartan las semanas o meses del principio y del final de la serie que no tengan todos sus días con datos de todas las fuentes.
+- **Por qué:** evita comparar períodos de distinta duración y que un período parcial parezca "tranquilo" cuando en realidad le faltan datos.
+- **Estado actual:** el notebook 03 ya descarta el último mes incompleto. El notebook 02 no; el efecto es mínimo (2 de 179 meses, ninguno en temporada de quemas), así que sus resultados se mantienen.
+
