@@ -17,9 +17,12 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 - **A tener en cuenta:** la temporada de quemas más habitual es julio–septiembre, pero en años de sequía extrema puede haber quemas importantes en otros meses. Esto refuerza que el modelo prediga todas las semanas del año y no solo la temporada típica. Revisar en el procesamiento si conviene definir la "temporada" de forma flexible o analizar también el verano.
 - Mencionar este punto en las observaciones de los notebooks 02 y 03.
 
+**Google Earth Engine**
+- Proyecto `tesis-quemas-delta` registrado para uso no comercial, plan Comunidad, sin facturación → [D-016](decisiones.md#d-016). Librería `earthengine-api` instalada y agregada a `requirements.txt`; autenticación hecha y prueba exitosa ("Earth Engine funciona").
+
 **Pendientes**
-- [ ] Completar las observaciones del notebook 02.
-- [ ] Agregar la nota sobre 2023 en las observaciones del notebook 03.
+- [x] Completar las observaciones del notebook 02.
+- [x] Agregar la nota sobre 2023 en las observaciones del notebook 03.
 
 ---
 

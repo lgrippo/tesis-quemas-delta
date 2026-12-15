@@ -73,3 +73,8 @@ clima:
     - {zona: superior, lat: -32.72, lon: -60.47}
     - {zona: medio,    lat: -33.30, lon: -59.93}
     - {zona: inferior, lat: -33.84, lon: -59.10}
+
+gee:
+  # Google Earth Engine: proyecto de Google Cloud registrado para uso no comercial
+  # (plan Comunidad, sin cuenta de facturación). Cuenta: la de la maestría.
+  proyecto: tesis-quemas-delta

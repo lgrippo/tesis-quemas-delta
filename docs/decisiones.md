@@ -139,3 +139,12 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Por qué:** evita comparar períodos de distinta duración y que un período parcial parezca "tranquilo" cuando en realidad le faltan datos.
 - **Estado actual:** el notebook 03 ya descarta el último mes incompleto. El notebook 02 no; el efecto es mínimo (2 de 179 meses, ninguno en temporada de quemas), así que sus resultados se mantienen.
 
+## D-016
+**Google Earth Engine: proyecto no comercial en el plan Comunidad** · 2026-12-14 · Vigente
+
+- **Contexto:** Sentinel-2 y MapBiomas se procesarán en Google Earth Engine (GEE), que desde 2024 exige un proyecto de Google Cloud registrado.
+- **Decisión:** proyecto de Google Cloud `tesis-quemas-delta`, creado con la cuenta de Google de la maestría, registrado para uso no comercial (investigación científica, regional) en el plan **Comunidad**: 150 horas de EECU (unidades de cómputo de Earth Engine) y **sin cuenta de facturación**. El ID del proyecto está en `config.yaml` → `gee`.
+- **Por qué:** no requiere tarjeta ni facturación, y para una región acotada como el Delta, con resúmenes mensuales, el cómputo debería alcanzar.
+- **Alternativa:** plan Colaborador (1.000 horas de EECU), que exige una cuenta de facturación activa aunque no cobra el uso no comercial. Se evaluará solo si el plan Comunidad no alcanza al procesar Sentinel-2.
+- **A tener en cuenta:** la elegibilidad no comercial vence el 14/06/2028 (se renueva desde Earth Engine → Configuración → Administrar registro). Las credenciales de acceso quedan guardadas en la compu (`earthengine authenticate`), fuera del repositorio.
+
