@@ -4,6 +4,28 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-15 · Primeros pasos con Google Earth Engine (notebook 04)
+
+**Qué se hizo**
+- Se creó y se corrió el notebook `04_practica_gee.ipynb`, de práctica: conexión al proyecto, carga del área de estudio, búsqueda de imágenes Sentinel-2, filtro por nubes, compuesto mensual y comparación de dos años.
+- Superficie del área de estudio: 14.730 km² (la bibliografía habla de entre 14.000 y 17.500 km² para el Delta, según cómo se delimite).
+
+**Resultados**
+- En agosto de 2024 hay 81 imágenes Sentinel-2 sobre el área, tomadas en 12 días distintos (6 o 7 teselas por día). En cerca de la mitad de los días la nubosidad supera el 95 %. Con el filtro de menos de 20 % de nubes quedan 26 imágenes.
+- La imagen con menos nubes (25/08/2024) cubre solo una esquina del área. Lección: "la imagen con menos nubes" no sirve como criterio para estudiar toda la región.
+- El compuesto mensual (mediana de las imágenes con menos de 60 % de nubes) cubre todo el Delta y elimina las nubes. Por eso es el método que se va a usar para construir los índices.
+- Comparación en falso color (B12, B8, B4) de agosto de 2020 y agosto de 2024: en 2020 se ven grandes superficies rojizas y marrones (áreas quemadas) en el Delta superior y medio, y una zona blanquecina que probablemente sea humo; en 2024 predomina el verde (vegetación sana). Esto coincide con lo encontrado en los notebooks 02 y 03: con el río igual de bajo, 2020 venía mucho más seco y tuvo muchísimas más quemas.
+- La comparación es solo visual. Para medir la superficie quemada hace falta calcular el NBR y el dNBR (tarea del 22/12).
+
+**Otros**
+- Se agregó al `README.md` la sección "Uso de herramientas de inteligencia artificial" y se actualizó el estado de las fuentes y la lista de notebooks.
+- A partir del notebook 05, el código lo escribe Luisina y el asistente lo revisa.
+
+**Pendientes**
+- [ ] Consultar con Nanda si la Universidad Austral tiene una política sobre el uso de IA en los trabajos finales.
+
+---
+
 ## 2026-12-14 · Revisión del notebook 02
 
 **Qué se hizo**

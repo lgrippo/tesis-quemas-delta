@@ -135,3 +135,16 @@ EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en l
 
 **Cómo explicarlo en la defensa:** "La altura del río no explicaba por sí sola todos los años. Al incorporar el clima, comparé cada temporada de quemas con la lluvia acumulada en los meses previos, la temperatura y la humedad, y mostré que los años con más focos combinan río bajo y sequía previa. Por eso el modelo combina variables hidrológicas y meteorológicas."
 
+## 8. `notebooks/04_practica_gee.ipynb` — primeros pasos en Google Earth Engine
+
+**Qué hace:** es un notebook de práctica (Actividad 1, formación). Se conecta a Earth Engine, busca las imágenes de Sentinel-2 del Delta de un mes, filtra las nubladas, muestra una imagen en color verdadero, arma un compuesto mensual sin nubes y compara agosto de 2020 con agosto de 2024 en falso color.
+
+**Conceptos nuevos:**
+- **Imagen, colección y geometría:** una foto satelital con varias bandas; un conjunto de imágenes que se filtra; una forma en el mapa (el polígono del área de estudio).
+- **Trabajo en el servidor:** Earth Engine no descarga las imágenes; los cálculos se hacen en los servidores de Google y solo vuelve el resultado que se pide (`.getInfo()` para un dato, `.getThumbURL()` para una miniatura).
+- **Filtros:** `filterBounds` (por área), `filterDate` (por fecha; la fecha final no se incluye) y `filter(ee.Filter.lt(...))` (por una propiedad, como el porcentaje de nubes).
+- **Compuesto mensual:** la mediana de todas las imágenes del mes, píxel por píxel. Elimina las nubes y cubre toda el área.
+- **Color verdadero (B4, B3, B2) y falso color (B12, B8, B4):** en falso color, la vegetación se ve verde y las zonas quemadas o secas en tonos marrones o rojizos.
+
+**Cómo explicarlo en la defensa:** "Las imágenes de Sentinel-2 las proceso en Google Earth Engine, que permite trabajar con años de imágenes satelitales sin descargarlas. Para cada mes armo un compuesto sin nubes tomando la mediana de todas las imágenes disponibles, y sobre ese compuesto calculo los índices de vegetación, agua y quema."
+
