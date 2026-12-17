@@ -10,6 +10,13 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 - El mail del 4/12 con el TF salió sin el adjunto. Se reenvió el 16/12 a Nanda y Andrés con el PDF.
 - Andrés propuso a Nanda (Fernanda Méndez) en la dirección. Quedó como codirectora en la carátula del TF (ella puede elegir si prefiere ser directora). Nanda lo revisa en enero.
 - Andrés propuso un Meet antes de fin de año para dejar tareas para el verano. Falta la fecha.
+- **Nanda aprobó el plan** (mail del 16/12): aceptó la codirección y dijo que ya se puede empezar a trabajar en el TF.
+
+**Sugerencias de Nanda para el verano**
+1. Armar una primera versión de la base por celda y semana con los focos VIIRS y la altura del río ya procesados.
+2. Registrar cómo se combinan los datos de los dos satélites (S-NPP y NOAA-20). Ver [D-012](decisiones.md#d-012).
+3. Registrar cómo se distinguen las semanas sin focos detectados de las semanas con poca cobertura satelital (por ejemplo, por nubosidad o por pasadas faltantes).
+- Meet de los tres cuando Nanda vuelva de vacaciones (desde el 04/01/2027). Antes, si se puede, una primera reunión con Andrés.
 
 **Bibliografía**
 - Se leyó Caride (2022) y se creó `docs/bibliografia.md` con su ficha.

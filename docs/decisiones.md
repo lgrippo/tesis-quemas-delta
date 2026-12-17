@@ -10,7 +10,7 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 | [D-003](#d-003) | Descarga de FIRMS en bloques de 5 días | Vigente |
 | [D-004](#d-004) | Fuente principal: VIIRS 375 m (procesamiento estándar + tiempo casi real) | Vigente |
 | [D-005](#d-005) | Sumar el satélite NOAA-20 para cubrir huecos de S-NPP | Vigente |
-| [D-006](#d-006) | Área de estudio: polígono provisorio trazado a mano | Provisoria |
+| [D-006](#d-006) | Área de estudio: polígono provisorio trazado a mano | Provisoria (capa oficial pedida) |
 | [D-007](#d-007) | Descartar detecciones tipo 2 (fuente fija) y tipo 3 (costa afuera) | Vigente (tipo 3 a revisar) |
 | [D-008](#d-008) | Descartar detecciones de baja confianza | Vigente |
 | [D-009](#d-009) | Los datos crudos no se modifican; la limpieza va en el procesamiento | Vigente |
@@ -65,6 +65,11 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Decisión:** trazar a mano un polígono que sigue la planicie de islas desde Diamante hasta el Río de la Plata, ajustado visualmente a la densidad de focos 2012–2026 (`data/raw/limites/area_estudio_provisoria.geojson`).
 - **Por qué:** permite avanzar con la exploración. El notebook lee el polígono desde `config.yaml`, así que reemplazarlo no requiere cambiar código.
 - **A revisar:** reemplazar por la capa oficial (ecorregión de Burkart et al. 1999 o área PIECAS-DP) y validar con el director.
+- **Actualización (2026-12-17):**
+  - La ecorregión "Delta e Islas del Paraná" (Burkart et al., 1999) se descarta: incluye toda la planicie del Paraná y del Paraguay hacia el norte, no solo el Delta.
+  - En el geoportal del Ministerio de Ambiente (Centro de Información Ambiental, sección Agua → Humedales) solo se pueden descargar los sitios Ramsar, que cubren una parte del Delta. Las capas del Inventario Nacional de Humedales no están disponibles para descarga.
+  - La delimitación de referencia en la bibliografía es la Región del Delta del Paraná de Malvárez (1999), de unos 17.500 km² desde el sur de Diamante hasta el Río de la Plata (Kandus y Quintana, 2018). No está publicada para descarga.
+  - **Decisión:** se mantiene el polígono provisorio, que sigue esa misma región (14.730 km², algo menor porque se ajustó a la zona con focos). En paralelo se pide la capa al grupo de Kandus (UNSAM) y al INA, y se consulta a Andrés. Si llega antes de armar la grilla (enero), se reemplaza.
 
 ## D-007
 **Descartar detecciones tipo 2 y tipo 3** · 2026-11-21 · Vigente (tipo 3 a revisar)

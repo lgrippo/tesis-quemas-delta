@@ -63,3 +63,15 @@ A partir de esto, el autor recomienda mejorar las condiciones de vida de la pobl
 **Dudas o cosas que no entendí**
 
 - Resueltas: qué significa "econométrico" (se refiere al método, la regresión, no a variables económicas) y cómo se interpreta un modelo Log-Log (cada coeficiente es un porcentaje).
+
+---
+
+## Para leer o citar más adelante
+
+- **Kandus, P. y Quintana, R. D. (2018).** The Paraná River Delta. En *The Wetland Book* (pp. 813–821). Springer. https://doi.org/10.1007/978-94-007-4001-3_232. Define la región del Delta como un mosaico de humedales de más de 17.500 km² en los últimos 330 km del Bajo Paraná. Útil como cita en inglés para la introducción.
+- **Malvárez, A. I. (1999).** Delimitación de la Región del Delta del Paraná y sus unidades de paisaje. Referencia del área de estudio (D-006). Completar la referencia exacta con la lectura de Kandus (28/12).
+- **Benzaquén, L. et al. (eds.) (2017).** *Regiones de humedales de la Argentina*. Ministerio de Ambiente y Desarrollo Sustentable.
+- **Kandus, P., Morandeira, N. y Schivo, F. (eds.) (2010).** *Bienes y servicios ecosistémicos de los humedales del Delta del Paraná*. Fundación Humedales / Wetlands International.
+- **Castro Sardiña, L. S., García, P. E. y Menéndez, Á. N. (2018).** Elaboración de un SIG para el análisis de propuestas estratégicas en el Delta del Paraná, Argentina. IFRH 2018, INA.
+
+**Idea de variable:** la unidad de paisaje de cada celda (Malvárez, 1999). Cada unidad se inunda distinto, así que los factores (río, lluvia, actividad humana) pueden influir de forma diferente en cada una. Requiere conseguir la capa (pedida el 17/12).
