@@ -4,6 +4,20 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-16 · Dirección definida y primera ficha bibliográfica
+
+**Dirección**
+- El mail del 4/12 con el TF salió sin el adjunto. Se reenvió el 16/12 a Nanda y Andrés con el PDF.
+- Andrés propuso a Nanda (Fernanda Méndez) en la dirección. Quedó como codirectora en la carátula del TF (ella puede elegir si prefiere ser directora). Nanda lo revisa en enero.
+- Andrés propuso un Meet antes de fin de año para dejar tareas para el verano. Falta la fecha.
+
+**Bibliografía**
+- Se leyó Caride (2022) y se creó `docs/bibliografia.md` con su ficha.
+- Aportes principales: respalda el uso de variables antrópicas (ganado, población, viviendas rurales, caminos, calidad de vida) y advierte que los focos satelitales pueden incluir fuentes de calor industriales, lo que se va a revisar con las detecciones tipo 3.
+- Diferencia central con la tesis: Caride busca explicar con una regresión por departamento; la tesis busca predecir por celda y por semana.
+
+---
+
 ## 2026-12-15 · Primeros pasos con Google Earth Engine (notebook 04)
 
 **Qué se hizo**
