@@ -4,6 +4,24 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-18 · Revisión de las detecciones tipo 3 y de noviembre de 2026 (notebook 05)
+
+**Qué se hizo**
+- Se creó el notebook `05_revision_tipo3_noviembre.ipynb`. Es el primero con el método nuevo: el código lo escribió Luisina, con guía y revisión del asistente.
+
+**Detecciones tipo 3 ("costa afuera")**
+- S-NPP tiene 114.043 detecciones tipo 0, 40.040 tipo 2 y 2.912 tipo 3 en el área descargada.
+- La mayoría de los tipo 3 no están en el Río de la Plata sino en el Delta medio, cerca de San Nicolás (longitud mediana −60,15°).
+- Casi la mitad (1.411) se amontona en un área de unos 2 km cerca de San Nicolás; hay amontonamientos menores en Villa Constitución (104) y Campana-Zárate (34): fuentes fijas.
+- Las 1.097 restantes (38 %) están dispersas y siguen el patrón de las quemas: 558 en 2020, 213 en 2022, 109 en 2021 y casi ninguna en 2014–2017. Son probablemente quemas reales mal clasificadas.
+- Decisión: descartar las fuentes fijas por ubicación y conservar los tipo 3 dispersos → [D-007](decisiones.md#d-007).
+
+**Noviembre de 2026**
+- S-NPP no tiene focos después del 1/11/2026; NOAA-20 tiene focos todos los días.
+- La NOAA dio de baja S-NPP: sus datos dejaron de distribuirse el 2/11/2026, en forma permanente. Hay que planificar la transición a NOAA-20 → [D-017](decisiones.md#d-017).
+
+---
+
 ## 2026-12-16 · Dirección definida y primera ficha bibliográfica
 
 **Dirección**
@@ -317,8 +335,8 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 **Pendientes que surgieron**
 - [ ] Reemplazar el polígono provisorio por una capa oficial (ecorregión o área PIECAS-DP). Consultar con el director.
-- [ ] Revisar dónde caen las 2.547 detecciones tipo 3 ("costa afuera") dentro del Delta.
-- [ ] Verificar los 0 focos del 4 al 19/11/2026 (¿interrupción del satélite o demora en la publicación?).
+- [x] Revisar dónde caen las 2.547 detecciones tipo 3 ("costa afuera") dentro del Delta. → 18/12, notebook 05.
+- [x] Verificar los 0 focos del 4 al 19/11/2026 (¿interrupción del satélite o demora en la publicación?). → 18/12: fin de S-NPP (D-017).
 
 ---
 

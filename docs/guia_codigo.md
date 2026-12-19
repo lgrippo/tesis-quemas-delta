@@ -148,3 +148,22 @@ EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en l
 
 **Cómo explicarlo en la defensa:** "Las imágenes de Sentinel-2 las proceso en Google Earth Engine, que permite trabajar con años de imágenes satelitales sin descargarlas. Para cada mes armo un compuesto sin nubes tomando la mediana de todas las imágenes disponibles, y sobre ese compuesto calculo los índices de vegetación, agua y quema."
 
+## 9. `notebooks/05_revision_tipo3_noviembre.ipynb` — revisión de las detecciones tipo 3 y de noviembre de 2026
+
+Primer notebook escrito por Luisina (método nuevo). Responde dos dudas de la limpieza de focos.
+
+| Paso | Qué hace | Funciones clave |
+|---|---|---|
+| 1 | Lee los focos de S-NPP y cuenta cuántos hay de cada tipo | `pd.read_csv`, `value_counts()` |
+| 2 | Filtra los tipo 3 y resume su latitud y longitud | `tabla[tabla["type"] == 3]`, `describe()` |
+| 3 | Redondea las coordenadas a 2 decimales (cuadrados de ~1 km) y cuenta focos por cuadrado | `round(2)`, `groupby([...]).size()`, `sort_values()` |
+| 4 | Cuenta los cuadrados con menos de 5 focos (focos dispersos) | `conteo[conteo < 5]`, `len()`, `sum()` |
+| 5 | Cuenta los focos dispersos por año | `groupby(...).transform("size")`, `.str[:4]` |
+| 6 | Compara los focos de noviembre de 2026 por día en S-NPP y NOAA-20 | `.str.startswith("2026-11")`, `pd.DataFrame({...})` |
+
+**Conceptos nuevos:**
+- **Filtrar filas:** `tabla[condición]`, donde la condición es `tabla["columna"] == valor`. Con un solo `=` se guarda un valor; con `==` se compara.
+- **KeyError:** pandas no encontró una columna con ese nombre. Suele pasar cuando se pone un valor entre corchetes en lugar de una condición.
+- **Cuartiles (25 %, 50 %, 75 %):** si dos cuartiles son casi iguales, muchos valores están amontonados en el mismo lugar.
+- **`size()` frente a `transform("size")`:** el primero arma una tabla resumen (una fila por grupo); el segundo le escribe a cada fila el tamaño de su grupo.
+- **DtypeWarning:** aviso (no error) de que una columna tiene valores de distinto tipo; acá, la columna `version`.

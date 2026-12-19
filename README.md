@@ -7,6 +7,34 @@ Modelo predictivo del riesgo de ocurrencia de quemas en el Delta del Paraná a p
 datos satelitales (NASA FIRMS, Sentinel-2), climáticos, hidrológicos (altura del río Paraná)
 e indicadores de actividad humana (cobertura del suelo, ganadería, accesibilidad).
 
+## En pocas palabras
+
+| | |
+|---|---|
+| **Problema** | Las quemas en el Delta del Paraná se repiten cada año y en los años de sequía se vuelven desastres. Los trabajos existentes describen cuánto se quemó; no hay un modelo que anticipe **dónde y cuándo** es más probable que aparezcan focos. |
+| **Objetivo** | Estimar la probabilidad de quemas por zona (celda) y por semana, para priorizar la vigilancia y la prevención. |
+| **Datos** | Datos abiertos de más de 10 años (2012–2026): focos de calor satelitales (NASA FIRMS, VIIRS), imágenes Sentinel-2 (Google Earth Engine), clima (ERA5) y altura del río Paraná (INA). Área de estudio: unos 14.730 km². |
+| **Estado** | Plan de tesis aprobado (diciembre 2026). Ingesta de tres fuentes lista y análisis exploratorio en curso. Próximo paso: la base por celda y semana para modelar. |
+
+## Hallazgos hasta ahora
+
+- **Los años de bajante y sequía concentran las quemas.** En 2020 hubo unas 100 veces más focos que en 2016.
+- **El río explica buena parte del riesgo.** Cuanto más bajo está el Paraná, más focos aparecen: la correlación de Spearman es de −0,55 en todos los meses y de −0,61 en la temporada de quemas.
+- **Con el río igual de bajo, lo que separa un año grave de uno moderado es la lluvia previa.** En 2020 y 2024 el río estuvo a la misma altura, pero 2024 venía de un primer semestre más lluvioso y tuvo muchas menos quemas.
+- **La temporada no siempre es la misma.** El pico habitual es julio–septiembre, pero en 2023 las quemas se adelantaron al verano. Por eso el modelo va a predecir todas las semanas del año.
+
+![Altura del río y focos de calor](reports/figures/rio_vs_focos_series.png)
+
+![Focos de calor por mes](reports/figures/focos_por_mes.png)
+
+## Qué muestra este proyecto
+
+- **Ciclo completo de ciencia de datos:** desde la descarga automatizada de datos por API hasta el modelo y un prototipo de mapa de riesgo.
+- **Datos geoespaciales y satelitales:** focos VIIRS, imágenes Sentinel-2, compuestos mensuales con Google Earth Engine.
+- **Calidad de datos:** limpieza documentada, fuentes industriales descartadas y huecos de cobertura satelital detectados.
+- **Trabajo reproducible:** datos crudos que no se editan, parámetros en `config.yaml`, decisiones justificadas en [`docs/decisiones.md`](docs/decisiones.md) y una bitácora de cada sesión.
+- **Herramientas:** Python (pandas, geopandas, matplotlib, scipy), Google Earth Engine, Jupyter y Git.
+
 ## Estructura
 
 ```

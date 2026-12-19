@@ -11,11 +11,17 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 | [D-004](#d-004) | Fuente principal: VIIRS 375 m (procesamiento estándar + tiempo casi real) | Vigente |
 | [D-005](#d-005) | Sumar el satélite NOAA-20 para cubrir huecos de S-NPP | Vigente |
 | [D-006](#d-006) | Área de estudio: polígono provisorio trazado a mano | Provisoria (capa oficial pedida) |
-| [D-007](#d-007) | Descartar detecciones tipo 2 (fuente fija) y tipo 3 (costa afuera) | Vigente (tipo 3 a revisar) |
+| [D-007](#d-007) | Descartar las fuentes fijas por ubicación; conservar los tipo 3 dispersos | Vigente (actualizada el 18/12) |
 | [D-008](#d-008) | Descartar detecciones de baja confianza | Vigente |
 | [D-009](#d-009) | Los datos crudos no se modifican; la limpieza va en el procesamiento | Vigente |
 | [D-010](#d-010) | Altura del río: 6 estaciones de Prefectura (INA), 2 por zona del Delta | Vigente |
 | [D-011](#d-011) | Altura del río: promediar por día y comparar cada estación con su propia historia | Vigente |
+| [D-012](#d-012) | Contar los focos de un solo satélite (S-NPP) para comparar años | Vigente (a revisar: fin de S-NPP, D-017) |
+| [D-013](#d-013) | Qué predice el modelo: al menos un foco en la semana siguiente | Vigente |
+| [D-014](#d-014) | Clima: ERA5-Land a través de Open-Meteo | Vigente |
+| [D-015](#d-015) | Usar solo períodos completos (meses o semanas) | Vigente |
+| [D-016](#d-016) | Google Earth Engine: proyecto no comercial en el plan Comunidad | Vigente |
+| [D-017](#d-017) | Fin de S-NPP (02/11/2026): planificar la transición a NOAA-20 | Provisoria (se define el 05/01) |
 
 ---
 
@@ -78,6 +84,10 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Evidencia:** las 35.161 detecciones tipo 2 dentro del Delta se concentran en 19 celdas de ~1 km, con 2.000–3.000 por año, constantes con o sin sequía: son fuentes industriales, no quemas.
 - **Decisión:** conservar solo tipo 0. Los datos recientes (NRT) no traen esta clasificación y se conservan.
 - **A revisar:** las 2.547 detecciones tipo 3 dentro del Delta ("costa afuera" en un río es raro): verificar su ubicación antes de dar por bueno el descarte.
+- **Actualización (2026-12-18, notebook 05):** se revisaron las 2.912 detecciones tipo 3 de S-NPP del área descargada.
+  - **Casi la mitad son fuentes fijas:** 1.411 caen en un área de unos 2 km cerca de San Nicolás (−33,36° / −60,15°). Hay otros dos amontonamientos menores cerca de Villa Constitución (−33,25° / −60,28°, 104 detecciones) y de Campana-Zárate (−34,15° / −58,95°, 34). Son zonas con industria a orillas del río.
+  - **El resto se comporta como quemas reales:** 1.097 detecciones (38 %) están dispersas en 744 cuadrados de ~1 km con menos de 5 detecciones cada uno. Siguen el patrón de las quemas: 558 en 2020, 213 en 2022, 109 en 2021 y casi ninguna en los años húmedos (2014–2017). Probablemente son quemas en islas que la máscara de tierra y agua de FIRMS clasifica como agua.
+  - **Nueva decisión:** descartar las fuentes fijas **por ubicación** (las celdas donde las detecciones se repiten año tras año, sean del tipo que sean) y **conservar los tipo 3 dispersos**. El criterio exacto para identificar una fuente fija (cuántas detecciones por celda, en cuántos años) se define al asignar los focos a la grilla (06/01).
 
 ## D-008
 **Descartar detecciones de baja confianza** · 2026-11-19 · Vigente
@@ -153,3 +163,10 @@ Estados: **Vigente**, **Provisoria** (a revisar), **Reemplazada**.
 - **Alternativa:** plan Colaborador (1.000 horas de EECU), que exige una cuenta de facturación activa aunque no cobra el uso no comercial. Se evaluará solo si el plan Comunidad no alcanza al procesar Sentinel-2.
 - **A tener en cuenta:** la elegibilidad no comercial vence el 14/06/2028 (se renueva desde Earth Engine → Configuración → Administrar registro). Las credenciales de acceso quedan guardadas en la compu (`earthengine authenticate`), fuera del repositorio.
 
+## D-017
+**Fin de S-NPP: planificar la transición a NOAA-20** · 2026-12-18 · Provisoria
+
+- **Contexto:** en los datos de S-NPP no hay focos después del 1/11/2026, mientras que NOAA-20 tiene focos todos los días de noviembre. La NOAA confirmó que la distribución de datos de S-NPP terminó en forma permanente el 2/11/2026 y recomienda pasar a NOAA-20 y NOAA-21. Los datos históricos de S-NPP siguen disponibles. También hubo huecos en NOAA-20 y NOAA-21 entre el 5 y el 7/11/2026.
+- **Consecuencia:** la serie histórica (2012–2026) puede seguir usando S-NPP ([D-012](#d-012)), pero un modelo que se use hacia adelante (Actividad 6) va a recibir datos de NOAA-20 (y quizás NOAA-21).
+- **A definir el 05/01:** cómo combinar los satélites en la base celda-semana. Opción a evaluar: usar el período en que funcionaron juntos S-NPP y NOAA-20 (2018–2026) para comparar cuántos focos detecta cada uno y empalmar las series. Responde también al pedido de Nanda (16/12).
+- **Fuentes:** NOAA NESDIS, "Cessation of S-NPP data to users on November 02, 2026" (Update #4, 02/11/2026); NASA Earthdata, "Transitioning from Suomi NPP VIIRS & OMPS: What FIRMS Users Need to Know".
