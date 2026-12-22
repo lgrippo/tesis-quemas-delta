@@ -4,6 +4,20 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-22 · NDVI y NBR con Sentinel-2 (notebook 06)
+
+**Qué se hizo**
+- Notebook `06_ndvi_nbr_gee.ipynb`, escrito por Luisina con guía del asistente: compuestos mensuales de Sentinel-2 (mediana, menos de 60 % de nubes) de agosto de 2020 y agosto de 2024, cálculo del NDVI y del NBR, mapas y superficie con NBR muy bajo.
+- Los dos compuestos tienen 38 imágenes cada uno (verificado: es una coincidencia).
+
+**Resultados**
+- **NDVI** (cuánta vegetación verde y sana hay), agosto de 2020: valores bajos en el Delta superior y medio, altos en el inferior. Los ríos se confunden con las zonas sin vegetación, porque el agua tiene NDVI negativo. Se ve un borde recto en diagonal, que es el límite entre pasadas del satélite (artefacto del compuesto, probablemente por el humo).
+- **NBR** (si una zona se quemó): en 2020 se ven cicatrices de quema negras y bien definidas en el Delta superior y medio. Los ríos no se confunden con las quemas (salen con NBR alto). En 2024 casi no hay cicatrices.
+- Superficie con NBR menor a −0,1 (posible área quemada): **3.674 km² en agosto de 2020 (25 % del área de estudio)** frente a **734 km² en agosto de 2024 (5 %)**. Coincide con lo encontrado en los focos (notebooks 02 y 03).
+- **Límite:** un NBR bajo puede ser vegetación seca y no quemada (agosto es fin del invierno, con el río bajo). Para medir la superficie quemada hace falta el **dNBR** (NBR antes menos NBR después del fuego): lectura prevista para el 21/01.
+
+---
+
 ## 2026-12-21 · Ficha de Santos (2025) y repaso semanal
 
 **Qué se hizo**

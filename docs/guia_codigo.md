@@ -167,3 +167,25 @@ Primer notebook escrito por Luisina (método nuevo). Responde dos dudas de la li
 - **Cuartiles (25 %, 50 %, 75 %):** si dos cuartiles son casi iguales, muchos valores están amontonados en el mismo lugar.
 - **`size()` frente a `transform("size")`:** el primero arma una tabla resumen (una fila por grupo); el segundo le escribe a cada fila el tamaño de su grupo.
 - **DtypeWarning:** aviso (no error) de que una columna tiene valores de distinto tipo; acá, la columna `version`.
+
+## 10. `notebooks/06_ndvi_nbr_gee.ipynb` — NDVI y NBR con Sentinel-2
+
+Escrito por Luisina (método nuevo). Calcula dos índices sobre compuestos mensuales y compara agosto de 2020 con agosto de 2024.
+
+| Paso | Qué hace | Funciones clave |
+|---|---|---|
+| 1 | Se conecta a Earth Engine y carga el área de estudio (control: 14.730 km²) | `ee.Initialize`, `ee.Geometry`, `area()` |
+| 2 | Arma el compuesto de agosto de 2020: mediana de las imágenes con menos de 60 % de nubes | `filterBounds`, `filterDate`, `ee.Filter.lt`, `median()`, `clip()` |
+| 3 | Calcula el NDVI y lo muestra con una paleta | `normalizedDifference(["B8", "B4"])`, `visualize(palette=...)` |
+| 4 | Calcula el NBR y lo muestra | `normalizedDifference(["B8", "B12"])` |
+| 5 | Repite el compuesto y el NBR para agosto de 2024; verifica la cantidad de imágenes con un bucle | `for anio in [...]`, `f"{anio}-08-01"` |
+| 6 | Calcula la superficie con NBR menor a −0,1 en cada año | `lt(-0.1)`, `ee.Image.pixelArea()`, `reduceRegion(ee.Reducer.sum())` |
+
+**Conceptos nuevos:**
+- **`normalizedDifference([A, B])`:** calcula (A − B) / (A + B). El orden de las bandas importa.
+- **Paleta:** pinta cada punto según su valor, entre un mínimo y un máximo. Lo que queda por debajo del mínimo toma el primer color (por eso los ríos salen marrones en el NDVI).
+- **Bucle `for`:** repite un bloque de código para cada valor de una lista.
+- **f-string (`f"{anio}-08-01"`):** texto con "huecos" que se completan con el valor de una variable.
+- **Comentarios (`#`):** texto que Python ignora; sirve para explicar el código a quien lo lee.
+- **`reduceRegion`:** resume todos los puntos de una imagen en un número dentro de un área (por ejemplo, una suma).
+- **En Python los decimales llevan punto** (`-0.1`), no coma.
