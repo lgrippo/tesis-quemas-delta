@@ -4,6 +4,15 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-21 · Ficha de Santos (2025) y repaso semanal
+
+**Qué se hizo**
+- Se leyó Santos (2025), predicción de quemas en el Pantanal con aprendizaje automático (traducida del portugués con Google Traductor), y se agregó su ficha a `docs/bibliografia.md`.
+- Aportes principales: es el antecedente metodológico más cercano (Random Forest, variables naturales y humanas, validación por año). Contradice a Caride (2022) sobre el ganado. Su muestreo balanceado (500 puntos quemados y 500 no quemados por año) puede explicar que todos sus modelos sobreestimaran las áreas quemadas: en la tesis, la evaluación se hará con la proporción real de celdas con focos.
+- Se sumó a la guía, todos los sábados, el repaso de lo trabajado en la semana, con un cuestionario corto.
+
+---
+
 ## 2026-12-18 · Revisión de las detecciones tipo 3 y de noviembre de 2026 (notebook 05)
 
 **Qué se hizo**

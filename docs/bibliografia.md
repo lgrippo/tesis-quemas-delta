@@ -64,6 +64,81 @@ A partir de esto, el autor recomienda mejorar las condiciones de vida de la pobl
 
 - Resueltas: qué significa "econométrico" (se refiere al método, la regresión, no a variables económicas) y cómo se interpreta un modelo Log-Log (cada coeficiente es un porcentaje).
 
+## Santos (2025)
+
+**Referencia:** Santos, F. M. F. dos (2025). *Fatores naturais e antrópicos na ocorrência de queimadas no Pantanal: uma abordagem preditiva.* Dissertação (Mestrado em Geografia), Universidade Federal de Uberlândia. https://doi.org/10.14393/ufu.di.2025.5543
+
+**Qué pregunta responde**
+
+¿Es posible predecir dónde habrá quemas en el Pantanal usando 30 años de datos? Además, busca determinar qué variables naturales y humanas son importantes para la predicción y mapear las zonas donde las quemas fueron más frecuentes entre 1993 y 2022.
+
+**Qué datos usó**
+
+| Tipo | Variable | Fuente |
+|---|---|---|
+| Quemas (lo que predice) | Área quemada por año, 1993–2022 | MapBiomas, a partir de imágenes Landsat de 30 m |
+| Clima | Lluvia anual, temperatura, humedad del suelo | CHIRPS (lluvia) y ERA5-Land (la misma fuente de clima que uso yo) |
+| Vegetación | Humedad de la vegetación (índice de Gao, 1996) | Landsat 5, 7 y 8 |
+| Suelo y vegetación | Tipo de suelo y de vegetación | IBGE |
+| Humanas | Distancia a ciudades, rutas, edificaciones y ríos; densidad de ganado bovino por municipio | IBGE, OpenStreetMap, Google Open Buildings, ANA |
+
+- Área de estudio: el Pantanal brasileño, unos 138.000 km² (casi 10 veces el Delta). Todas las variables se llevaron a píxeles de 30 m y a valores anuales.
+- **Ojo con el nombre del índice:** lo llama NDWI, pero usa la versión de Gao (1996), que mide el agua de la vegetación. Es lo que en mi tesis llamo **NDMI** (humedad: si las plantas están secas o hidratadas). El **NDWI** que uso yo es el de McFeeters, que mide si hay agua en superficie.
+
+**Qué método usó**
+
+1. **Muestreo balanceado:** cada año tomó 500 puntos quemados y 500 no quemados, para que el modelo aprenda bien las dos clases.
+2. **Selección de variables:** eliminó las que casi no variaban, las muy correlacionadas entre sí (correlación de Spearman mayor a 0,95) y las que el modelo casi no usaba.
+3. **Tres modelos:** Random Forest, KKNN (clasifica un punto mirando a sus "vecinos" más parecidos) y una red neuronal (avNNet).
+4. **Validación por año:** entrenó con todos los años menos uno y probó con el año que dejó afuera, repitiéndolo para cada año (29 años; descartó 1999 por errores en los datos).
+5. **Métricas:** exactitud, Kappa (cuánto acierta el modelo más allá del azar), F1, sensibilidad (cuántas quemas detecta) y especificidad (cuántas veces acierta cuando dice "no hay quema").
+
+**Qué encontró**
+
+| Modelo | Exactitud | F1 | Kappa | Sensibilidad | Especificidad |
+|---|---|---|---|---|---|
+| Random Forest | 0,68 | 0,71 | 0,37 | 0,80 | 0,57 |
+| KKNN | 0,67 | 0,68 | 0,35 | 0,70 | 0,65 |
+| Red neuronal | 0,67 | 0,67 | 0,34 | 0,69 | 0,64 |
+
+- Random Forest fue el mejor modelo: detecta el 80 % de las quemas (buena sensibilidad), pero da bastantes falsas alarmas (especificidad de 0,57).
+- **Todos los modelos sobreestimaron las áreas quemadas,** y concentraron las predicciones en el sur del Pantanal, donde históricamente hay más quemas.
+- **No pudieron predecir 2020:** ese año las quemas se dieron en zonas donde casi nunca hay fuego.
+- Variables más importantes en Random Forest: humedad de la vegetación, distancia a ciudades, lluvia, distancia a rutas y temperatura.
+  - Vegetación seca → más quemas.
+  - Rutas: la mayoría de las quemas ocurren a menos de 5 km de una ruta.
+  - Lluvia: sorprendentemente, más quemas con lluvias altas (1.000–1.500 mm por año). La autora lo explica porque más lluvia hace crecer más pasto, que después se seca y es combustible.
+  - Ganado: menos ganado → más quemas. Lo explica con el "boi bombeiro" (buey bombero): el ganado come el pasto y reduce el combustible.
+
+**Qué me sirve para mi tesis**
+
+- Es un antecedente metodológico de lo que venimos trabajando: predicción con aprendizaje automático en un gran humedal sudamericano, con variables naturales y humanas, y validación por año, como la validación temporal que propongo.
+- Muestra una contradicción con Caride (2022) sobre el ganado (más ganado → más incendios en Caride; menos ganado → más quemas en Santos). Sirve para ser críticos y examinar otras alternativas, y para preguntarse qué pasa en el Delta.
+- Hay que tener presente que sus resultados pueden variar respecto de los míos, porque trabaja con otra ventana de tiempo (años, no semanas).
+- El error en la predicción de 2020 es una advertencia: un modelo que aprende que las quemas ocurren "donde siempre" puede no anticipar un año anómalo.
+
+**Qué diferencias tiene con mi trabajo**
+
+| | Santos (2025) | Mi tesis |
+|---|---|---|
+| Lugar | Pantanal brasileño (~138.000 km²) | Delta del Paraná (~14.700 km²) |
+| Qué se predice | Área quemada (MapBiomas, Landsat) | Focos de calor (VIIRS) |
+| Escala temporal | Año | Semana |
+| Unidad espacial | Píxel de 30 m | Celda de 1 km |
+| Clases | Balanceadas en entrenamiento y evaluación (500/500) | Evaluación con la proporción real de celdas con focos |
+| Agua | Distancia a los ríos | Altura del río Paraná |
+| Zonas de inundación | Describe las subregiones, pero no las usa como variable | Idea a evaluar: unidades de paisaje de Malvárez (1999) |
+
+- El muestreo balanceado puede explicar la sobreestimación de las áreas quemadas: el modelo aprende que las quemas son tan frecuentes como las no quemas. En mi trabajo, la evaluación se va a hacer con la proporción real y, si se balancea el entrenamiento, hay que corregir (calibrar) las probabilidades.
+- El ganado: Santos usa la densidad bovina por municipio; en mi tesis, la ganadería es una de las variables antrópicas a incorporar (SENASA).
+
+**Dudas o cosas que no entendí**
+
+- Resuelta: qué es el muestreo balanceado y por qué puede inflar las predicciones.
+- Para conversar con Andrés: cómo tratar el desbalance de clases en el entrenamiento (submuestreo o pesos de clase) y cómo calibrar las probabilidades.
+
+---
+
 ---
 
 ## Para leer o citar más adelante
