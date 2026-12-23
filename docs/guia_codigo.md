@@ -150,7 +150,7 @@ EDA significa *Exploratory Data Analysis*: análisis exploratorio, la etapa en l
 
 ## 9. `notebooks/05_revision_tipo3_noviembre.ipynb` — revisión de las detecciones tipo 3 y de noviembre de 2026
 
-Primer notebook escrito por Luisina (método nuevo). Responde dos dudas de la limpieza de focos.
+Primer notebook que escribí yo (método nuevo). Responde dos dudas de la limpieza de focos.
 
 | Paso | Qué hace | Funciones clave |
 |---|---|---|
@@ -170,7 +170,7 @@ Primer notebook escrito por Luisina (método nuevo). Responde dos dudas de la li
 
 ## 10. `notebooks/06_ndvi_nbr_gee.ipynb` — NDVI y NBR con Sentinel-2
 
-Escrito por Luisina (método nuevo). Calcula dos índices sobre compuestos mensuales y compara agosto de 2020 con agosto de 2024.
+Lo escribí yo (método nuevo). Calcula dos índices sobre compuestos mensuales y compara agosto de 2020 con agosto de 2024.
 
 | Paso | Qué hace | Funciones clave |
 |---|---|---|

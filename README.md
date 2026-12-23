@@ -14,7 +14,7 @@ e indicadores de actividad humana (cobertura del suelo, ganadería, accesibilida
 | **Problema** | Las quemas en el Delta del Paraná se repiten cada año y en los años de sequía se vuelven desastres. Los trabajos existentes describen cuánto se quemó; no hay un modelo que anticipe **dónde y cuándo** es más probable que aparezcan focos. |
 | **Objetivo** | Estimar la probabilidad de quemas por zona (celda) y por semana, para priorizar la vigilancia y la prevención. |
 | **Datos** | Datos abiertos de más de 10 años (2012–2026): focos de calor satelitales (NASA FIRMS, VIIRS), imágenes Sentinel-2 (Google Earth Engine), clima (ERA5) y altura del río Paraná (INA). Área de estudio: unos 14.730 km². |
-| **Estado** | Plan de tesis aprobado (diciembre 2026). Ingesta de tres fuentes lista y análisis exploratorio en curso. Próximo paso: la base por celda y semana para modelar. |
+| **Estado** | Plan de tesis aprobado (diciembre 2026), con la dirección de Andrés Farall y la codirección de Fernanda Méndez. Ingesta de focos, río y clima lista; análisis exploratorio y primeros índices satelitales (NDVI y NBR) hechos. Próximo paso (enero 2027): la base por celda y semana para modelar. |
 
 ## Hallazgos hasta ahora
 
@@ -86,6 +86,8 @@ pip install -r requirements.txt
 | `notebooks/02_rio_vs_focos.ipynb` | Relación entre la altura del río y la cantidad de focos |
 | `notebooks/03_clima_vs_focos.ipynb` | Relación entre clima, río y focos por temporada |
 | `notebooks/04_practica_gee.ipynb` | Primeros pasos con Google Earth Engine e imágenes Sentinel-2 (práctica) |
+| `notebooks/05_revision_tipo3_noviembre.ipynb` | Revisión de las detecciones tipo 3 y del fin de S-NPP |
+| `notebooks/06_ndvi_nbr_gee.ipynb` | Índices NDVI y NBR con Sentinel-2: agosto de 2020 frente a agosto de 2024 |
 
 ## Documentación
 

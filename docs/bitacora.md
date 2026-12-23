@@ -4,10 +4,38 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 ---
 
+## 2026-12-23 · Balance de diciembre
+
+**En mis palabras**
+> En diciembre fui constante con la tesis: le dediqué parte de mi tiempo todos los días, y los días que no pude, igual busqué cumplir con todas las actividades planificadas en la semana. Además, logré definir un buen tema para la tesis junto con sus directores, según lo planificado. Estoy muy feliz y satisfecha.
+
+**Qué se hizo**
+
+| Área | Logros |
+|---|---|
+| Gestión | Plan de trabajo final entregado (4/12) y aprobado por Nanda (16/12). Dirección confirmada: Andrés Farall (director) y Fernanda Méndez (codirectora). |
+| Datos | Clima diario 2012–2026 (ERA5-Land, D-014). Revisión de la limpieza de focos: tipo 3 por ubicación (D-007) y fin de S-NPP (D-017). Búsqueda de la capa oficial del Delta (D-006). |
+| Análisis | Río frente a focos (notebook 02), clima frente a focos (notebook 03), hallazgo de las quemas de verano de 2023. |
+| Satélites | Google Earth Engine configurado (D-016). Compuestos de Sentinel-2, NDVI y NBR (notebooks 04 y 06): 25 % del Delta con NBR muy bajo en agosto de 2020 frente a 5 % en 2024. |
+| Bibliografía | Fichas de Caride (2022) y Santos (2025). Ideas de redacción para la introducción y el área de estudio. |
+| Forma de trabajo | Desde el notebook 05 escribo yo el código, con la guía y la revisión del asistente. Declaré el uso de IA en el README. Sumé un repaso semanal los sábados. |
+
+**Qué quedó pendiente**
+- Meet con Andrés antes de su viaje (sin fecha confirmada).
+- Respuesta del grupo de Kandus y del INA sobre la capa del Delta (pedida el 17/12).
+- Consultar a Nanda sobre la política de la Austral sobre el uso de IA.
+
+**Qué sigue en enero**
+- Lecturas: Kandus (28/12), Schroeder et al. sobre VIIRS (29/12), Jain et al. (14/1), NBR y dNBR (21/1).
+- La base celda-semana que pidió Nanda, para fines de enero: grilla de 1 km (4/1), combinación de S-NPP y NOAA-20 (5/1), cobertura satelital (11 al 15/1), focos y río por celda y semana, y medición del desbalance (18 al 22/1).
+- Reunión con Nanda y Andrés cuando vuelvan de vacaciones.
+
+---
+
 ## 2026-12-22 · NDVI y NBR con Sentinel-2 (notebook 06)
 
 **Qué se hizo**
-- Notebook `06_ndvi_nbr_gee.ipynb`, escrito por Luisina con guía del asistente: compuestos mensuales de Sentinel-2 (mediana, menos de 60 % de nubes) de agosto de 2020 y agosto de 2024, cálculo del NDVI y del NBR, mapas y superficie con NBR muy bajo.
+- Escribí el notebook `06_ndvi_nbr_gee.ipynb`, con la guía del asistente: compuestos mensuales de Sentinel-2 (mediana, menos de 60 % de nubes) de agosto de 2020 y agosto de 2024, cálculo del NDVI y del NBR, mapas y superficie con NBR muy bajo.
 - Los dos compuestos tienen 38 imágenes cada uno (verificado: es una coincidencia).
 
 **Resultados**
@@ -30,7 +58,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 ## 2026-12-18 · Revisión de las detecciones tipo 3 y de noviembre de 2026 (notebook 05)
 
 **Qué se hizo**
-- Se creó el notebook `05_revision_tipo3_noviembre.ipynb`. Es el primero con el método nuevo: el código lo escribió Luisina, con guía y revisión del asistente.
+- Creé el notebook `05_revision_tipo3_noviembre.ipynb`. Es el primero con el método nuevo: escribí yo el código, con la guía y la revisión del asistente.
 
 **Detecciones tipo 3 ("costa afuera")**
 - S-NPP tiene 114.043 detecciones tipo 0, 40.040 tipo 2 y 2.912 tipo 3 en el área descargada.
@@ -81,7 +109,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 **Otros**
 - Se agregó al `README.md` la sección "Uso de herramientas de inteligencia artificial" y se actualizó el estado de las fuentes y la lista de notebooks.
-- A partir del notebook 05, el código lo escribe Luisina y el asistente lo revisa.
+- A partir del notebook 05, escribo yo el código y el asistente lo revisa.
 
 **Pendientes**
 - [ ] Consultar con Nanda si la Universidad Austral tiene una política sobre el uso de IA en los trabajos finales.
@@ -140,7 +168,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 - Andrés Farall aceptó la dirección (mail del 3/12) y propuso como codirectora a Nanda o a Débora. El TF final se envió a ambos el 4/12.
 
 **Pendientes**
-- [ ] Luisina: correr el notebook 03 y escribir las observaciones.
+- [ ] Correr el notebook 03 y escribir las observaciones.
 - [ ] Correr el notebook 02 en la carpeta del proyecto (no tiene resultados guardados).
 - [ ] Coordinar la primera reunión con Andrés.
 
@@ -161,7 +189,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 **Qué se hizo**
 - Nanda aprobó el tema y la estructura del proyecto. Pidió precisar el objetivo y la metodología.
-- Nanda propuso como director interno a Andrés Farall (sede Pilar). Luisina le escribió por WhatsApp y le compartió el proyecto.
+- Nanda propuso como director interno a Andrés Farall (sede Pilar). Le escribí por WhatsApp y le compartí el proyecto.
 - Correcciones en el Word: resumen, objetivos específicos (nuevo objetivo 4 sobre el aporte de la altura del río; ahora son 6), unidad de análisis y medición de los objetivos → [D-013](decisiones.md#d-013).
 - Se registró en decisiones la [D-012](decisiones.md#d-012), que estaba mencionada pero faltaba.
 - Se armó una guía diaria de tareas de diciembre a febrero (planilla externa).
@@ -195,7 +223,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 
 **Qué se hizo**
 - Se creó `notebooks/02_rio_vs_focos.ipynb`: altura diaria, anomalía mensual del río, focos por mes, gráfico conjunto y correlación de Spearman (total y por zona).
-- Se probó con los datos reales antes de pasarlo (Luisina todavía no lo corrió).
+- Se probó con los datos reales antes de pasarlo (todavía no lo corrí).
 - Se decidió contar focos de un solo satélite para comparar años ([D-012](decisiones.md#d-012)).
 
 **Resultados preliminares (S-NPP, 179 meses, 2012-01 a 2026-11)**
@@ -217,7 +245,7 @@ Registro cronológico, la entrada más reciente arriba. Cada entrada: qué se hi
 - **Matiz importante:** en 2024–2025 el río también estuvo bajo de lo normal, pero hubo pocos focos. La bajante favorece las quemas pero no alcanza sola: hay otros factores (lluvias, vegetación ya quemada, controles posteriores a 2020–2022, decisiones humanas). Es un punto para investigar y un argumento a favor de un modelo con varias variables.
 
 **Pendientes**
-- [ ] Luisina: correr el notebook 02 y completar sus observaciones.
+- [ ] Correr el notebook 02 y completar sus observaciones.
 - [ ] Investigar por qué 2024–2025 tuvieron pocos focos con el río bajo.
 
 ---
